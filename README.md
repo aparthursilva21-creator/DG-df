@@ -1,6 +1,6 @@
 # DG Nails · relatório de implementação
 
-Projeto exclusivo [DG-df](https://supabase.com/dashboard/project/fcmjwzlbeqlsxvravwxu), PostgreSQL 17, us-east-2. Duas migrações aplicadas, com versões iguais às do histórico remoto. Não reaplicar. Frontend estático na branch feature/dg-supabase, sem publicação. **Não ativar para clientes até validar preços, OAuth, horários e reservas anteriores.**
+Projeto exclusivo [DG-df](https://supabase.com/dashboard/project/fcmjwzlbeqlsxvravwxu), PostgreSQL 17, us-east-2. Três migrações aplicadas, com versões iguais às do histórico remoto. Não reaplicar. Publicação pela raiz da main no GitHub Pages. Backup em backup/pre-supabase. Conferir preços e reservas anteriores antes de abrir horários.
 
 ## Auditoria e origem
 
@@ -22,19 +22,10 @@ A página inicial preserva identidade, fotos, avaliações e contatos. Catálogo
 
 ## Ativação pela proprietária
 
-1. No Google Cloud configurar consentimento e cliente OAuth do tipo aplicativo Web. Autorizar a origem https://aparthursilva21-creator.github.io e a URI de retorno https://fcmjwzlbeqlsxvravwxu.supabase.co/auth/v1/callback . Se o app estiver em teste, incluir a conta da proprietária.
-2. Em Supabase → Authentication → Providers → Google ativar e salvar Client ID e Client Secret somente no Dashboard. Google estava desativado na verificação. Em URL Configuration definir Site URL https://aparthursilva21-creator.github.io/DG-df/ e autorizar https://aparthursilva21-creator.github.io/DG-df/caixa.html . Para testar antes da publicação, autorizar temporariamente http://127.0.0.1:8091/caixa.html e incluir a origem local no cliente Google.
-3. Servir a branch localmente com `python -m http.server 8091 --bind 127.0.0.1`. Abrir caixa.html e entrar com Google. A primeira entrada deve negar acesso. Em Authentication → Users conferir pessoalmente identidade, provedor, e-mail confirmado e UUID da proprietária. Só então, no SQL Editor do projeto indicado, substituir o marcador abaixo pelo UUID verificado.
-
-```sql
-insert into public.profiles(id)
-select id from auth.users
-where id = '<UUID_VERIFICADO>'::uuid
-and email_confirmed_at is not null
-and raw_app_meta_data->>'provider'='google';
-```
-
-4. Conferir uma linha inserida, recarregar e testar saída, retorno e recusa de outra conta. Retirar a URL local após o ensaio. Não usar o primeiro usuário automaticamente. Nenhuma conta foi criada no projeto.
+1. O provedor Google está ativo e o acesso foi autorizado no banco para a proprietária. Abrir [o painel](https://aparthursilva21-creator.github.io/DG-df/caixa.html) e tocar em Entrar com Google. Selecionar a conta autorizada e concluir no mesmo navegador.
+2. A função acesso_painel vincula o UUID autenticado ao perfil somente se o e-mail confirmado em Auth e a identidade Google verificada corresponderem ao único e-mail autorizado no schema privado dg. A autorização é revalidada pela política RLS. Nenhum usuário foi criado pela implantação. Em uma instalação nova, o operador deve cadastrar o e-mail verificado em dg.autorizacao pelo SQL Editor privado. Nunca versionar esse valor.
+3. O primeiro acesso real precisa ser conferido pela proprietária. Se o Google apresentar restrição de aplicativo em teste, conferir a lista de usuários de teste no Google Cloud. Se o painel negar acesso, verificar o e-mail e o provedor do usuário em Authentication e a identidade verificada, sem promover contas manualmente.
+4. Para testar a interface estática, executar `python -m http.server 8091 --bind 127.0.0.1`. O retorno OAuth está configurado para o domínio publicado.
 5. Em api.js há somente URL e chave publicável. .env.example documenta os nomes, sem injeção automática no HTML. Nunca incluir segredo ou service_role. auth.js é o pacote local de @supabase/supabase-js 2.120.1, gerado com esbuild 0.28.2 usando entrada `export {createClient} from '@supabase/supabase-js'` e opções `--bundle --format=esm --minify`.
 
 ## Operação
@@ -48,10 +39,10 @@ and raw_app_meta_data->>'provider'='google';
 
 ## Verificações e publicação
 
-Passaram em PostgreSQL 17.12 local as duas migrações, inclusão e edição de catálogo, autorização simulada, RLS, dia vazio, turnos, bloqueio parcial, fechamento, substituição, conflito, aprovação, cancelamento e liberação, criação manual, edição, preço e duração históricos, conclusão, limite por número, cliente único, histórico e caixa. Duas conexões concorreram e só uma reservou. Chromium com adaptador local para PostgreSQL e sessão simulada passou em solicitação, aprovação, cancelamento, abas móveis, registro financeiro, filtro e CSV. O driver pg 8 avisou sobre consultas simultâneas na conexão do adaptador de teste.
+Passaram em PostgreSQL 17.12 local as três migrações, inclusão e edição de catálogo, autorização simulada, RLS, dia vazio, turnos, bloqueio parcial, fechamento, substituição, conflito, aprovação, cancelamento e liberação, criação manual, edição, preço e duração históricos, conclusão, limite por número, cliente único, histórico e caixa. Duas conexões concorreram e só uma reservou. Chromium com adaptador local para PostgreSQL e sessão simulada passou em solicitação, aprovação, cancelamento, abas móveis, registro financeiro, filtro e CSV. O driver pg 8 avisou sobre consultas simultâneas na conexão do adaptador de teste.
 
-No projeto real, catálogo e consulta de horários foram testados via navegador. Uma transação SQL com papel anon criou uma janela e um pedido, verificou a ocupação e foi revertida. Confirmados zero clientes, reservas, lançamentos e exceções depois. Grants e RLS foram consultados com anon e authenticated sem perfil. Site, pré-seleção, horários e tela de entrada passaram a 375 e 1366 px. O proxy de teste exigiu ignorar o certificado apenas no Chromium de teste. Login OAuth, sessão real da gestora, ações administrativas via PostgREST autenticado, importação e publicação permanecem sem validação real.
+No projeto real, catálogo e consulta de horários foram testados via navegador. Uma transação SQL com papel anon criou uma janela e um pedido, verificou a ocupação e foi revertida. Confirmados zero clientes, reservas, lançamentos e exceções depois. Grants e RLS foram consultados com anon e authenticated sem perfil. Site, pré-seleção, horários e tela de entrada passaram a 375 e 1366 px. O proxy de teste exigiu ignorar o certificado apenas no Chromium de teste. Login OAuth, sessão real da gestora, ações administrativas via PostgREST autenticado, e importação permanecem sem validação real.
 
 Para repetir, iniciar o servidor local acima. Usar Chromium em /usr/bin/chromium e Playwright Python com `python tests/site.py`. Para testes isolados usar Linux, PostgreSQL 17 com btree_gist, initdb e pg_ctl no PATH, Node 24, pg 8.23.1 e playwright-core 1.66.1 disponíveis ao Node. Rodar `sh tests/local.sh` sem root. O script inicia um cluster temporário em socket privado e o encerra. Nunca executar fluxos.sql em produção.
 
-Para publicar após homologação, confirmar em Settings → Pages a origem. A página pública respondeu HTTP 200 e coincidia com main, sem workflow versionado. A configuração privada não foi confirmada. Se for Deploy from a branch com main e /(root), revisar e mesclar feature/dg-supabase em main. Se for Actions, seguir o processo configurado. Conferir o job Pages, links relativos, login Google, agenda e caixa no domínio definitivo. Não reaplicar migrações nem publicar o Firebase. Para voltar, reverter o merge ou restaurar a versão backup/pre-supabase na origem de publicação, conciliando primeiro as reservas novas. Preservar ambos os bancos.
+Para publicar após homologação, confirmar em Settings → Pages a origem. A página pública respondeu HTTP 200 e coincidia com main, sem workflow versionado. API do GitHub confirmou legacy, main, raiz. Se for Deploy from a branch com main e /(root), revisar e mesclar feature/dg-supabase em main. Se for Actions, seguir o processo configurado. Conferir o job Pages, links relativos, login Google, agenda e caixa no domínio definitivo. Não reaplicar migrações nem publicar o Firebase. Para voltar, reverter o merge ou restaurar a versão backup/pre-supabase na origem de publicação, conciliando primeiro as reservas novas. Preservar ambos os bancos.

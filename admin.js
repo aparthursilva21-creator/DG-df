@@ -666,7 +666,7 @@ async function read(t) {
   }
 }
 async function load() {
-  if (!(await api("profiles?select=id")).length) {
+  if (!(await rpc("acesso_painel"))) {
     view.replaceChildren();
     nav.replaceChildren();
     throw Error("Conta sem acesso administrativo.");

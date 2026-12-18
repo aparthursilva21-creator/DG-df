@@ -24,16 +24,27 @@ async function test() {
   {
     await c.query(`
 create schema extensions;create role anon;create role authenticated; create schema auth;
-create table auth.users(id uuid primary key);
+create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,deleted_at timestamptz);
+create table auth.identities(user_id uuid,provider text,identity_data jsonb);
 create function auth.uid() returns uuid language sql as $$select nullif(current_setting('test.uid',true),'')::uuid$$;
 create function auth.jwt() returns jsonb language sql as $$select '{"app_metadata":{"provider":"google"}}'::jsonb$$;
 `);
     await c.query("set search_path=public,extensions");
     for (const f of fs.readdirSync("supabase/migrations").sort())
       await c.query(fs.readFileSync("supabase/migrations/" + f, "utf8"));
-    await c.query(
-      "with u as (insert into auth.users values(gen_random_uuid()) returning id) insert into profiles select id from u",
-    );
+    await c.query(`
+      insert into dg.autorizacao(email) values('owner@example.invalid');
+      insert into auth.users select gen_random_uuid(),email,now(),null from unnest(array['other@example.invalid','owner@example.invalid']) email;
+      insert into auth.identities select id,'google',jsonb_build_object('email',email,'email_verified',true) from auth.users;
+      select set_config('test.uid',id::text,false) from auth.users where email='other@example.invalid';
+      set role authenticated;
+      do $$ begin assert not public.acesso_painel(); end $$;
+      reset role;
+      select set_config('test.uid',id::text,false) from auth.users where email='owner@example.invalid';
+      set role authenticated;
+      do $$ begin assert public.acesso_painel(); assert public.acesso_painel(); end $$;
+      reset role;
+    `);
   }
   await c.query(fs.readFileSync("tests/fluxos.sql", "utf8"));
   console.log("SQL OK");
@@ -107,6 +118,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   ];
   await a.exposeFunction("localDb", async (path, data, method) => {
     const table = path.split("?")[0];
+    if(table==="rpc/acesso_painel") return (await c.query("select acesso_painel() ok")).rows[0].ok;
     if (table === "rpc/situacao") {
       await c.query("select situacao($1,$2,$3)", [
         data.reserva,
