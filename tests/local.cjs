@@ -1,0 +1,219 @@
+// Exclusivamente em cluster PostgreSQL local descartável em socket Unix, sem rede.
+const { Client } = require("pg"),
+  fs = require("node:fs"),
+  assert = require("node:assert/strict");
+const { chromium } = require("playwright-core");
+const host = process.env.DG_SOCKET;
+assert(host?.startsWith("/"));
+const connect = async () => {
+  const c = new Client({
+    host,
+    port: 5458,
+    database: "postgres",
+    user: process.env.USER,
+  });
+  await c.connect();
+  return c;
+};
+async function test() {
+  const c = await connect();
+  assert.equal(
+    (await c.query("select to_regclass('public.profiles') x")).rows[0].x,
+    null,
+  );
+  {
+    await c.query(`
+create schema extensions;create role anon;create role authenticated; create schema auth;
+create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql as $$select nullif(current_setting('test.uid',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql as $$select '{"app_metadata":{"provider":"google"}}'::jsonb$$;
+`);
+    await c.query("set search_path=public,extensions");
+    for (const f of fs.readdirSync("supabase/migrations").sort())
+      await c.query(fs.readFileSync("supabase/migrations/" + f, "utf8"));
+    await c.query(
+      "with u as (insert into auth.users values(gen_random_uuid()) returning id) insert into profiles select id from u",
+    );
+  }
+  await c.query(fs.readFileSync("tests/fluxos.sql", "utf8"));
+  console.log("SQL OK");
+  const p = "10000000-0000-4000-8000-000000000001",
+    s = "20000000-0000-4000-8000-000000000001";
+  const d = (
+    await c.query(
+      "select ((now() at time zone 'America/Sao_Paulo')::date+4)::text d",
+    )
+  ).rows[0].d;
+  const shift = await c.query(
+    "insert into bloqueios_agenda(prof,data,inicio,fim,tipo) values($1,$2,'09:00','18:00','extra') returning id",
+    [p, d],
+  );
+  const race = async (w) => {
+    const x = await connect();
+    try {
+      await x.query("begin; set local role anon");
+      await x.query("select reservar($1,$2,$3,'Local',$4)", [
+        p,
+        s,
+        d + " 09:00",
+        w,
+      ]);
+      await x.query("select pg_sleep(0.1)");
+      return true;
+    } catch (e) {
+      assert.equal(e.message, "Horário indisponível");
+      return false;
+    } finally {
+      await x.query("rollback");
+      await x.end();
+    }
+  };
+  // Commit necessário para que a segunda transação enxergue a ocupação.
+  const one = await connect();
+  await one.query("begin; set local role anon");
+  await one.query("select reservar($1,$2,$3,'Local','61900000001')", [
+    p,
+    s,
+    d + " 09:00",
+  ]);
+  const second = race("61900000002");
+  await new Promise((r) => setTimeout(r, 250));
+  await one.query("commit");
+  await one.end();
+  assert.equal(await second, false);
+  console.log("Concorrência OK");
+  await c.query("select set_config('test.uid',id::text,false) from profiles");
+  await c.query("set role authenticated");
+  const b = await chromium.launch({
+    executablePath: "/usr/bin/chromium",
+    args: ["--no-sandbox"],
+  });
+  const a = await b.newPage({ viewport: { width: 375, height: 810 } });
+  a.setDefaultTimeout(4500);
+  a.on("pageerror", (e) => console.error(e.message));
+  a.on("dialog", (x) => x.accept());
+  const tables = [
+    "profiles",
+    "profissionais",
+    "servicos",
+    "profissionais_servicos",
+    "horarios_profissionais",
+    "bloqueios_agenda",
+    "agendamentos",
+    "clientes",
+    "historico_agendamentos",
+    "atendimentos",
+    "configuracoes",
+  ];
+  await a.exposeFunction("localDb", async (path, data, method) => {
+    const table = path.split("?")[0];
+    if (table === "rpc/situacao") {
+      await c.query("select situacao($1,$2,$3)", [
+        data.reserva,
+        data.destino,
+        data.nota,
+      ]);
+      return null;
+    }
+    if (table === "rpc/horarios")
+      return (
+        await c.query("select horarios($1,$2,$3) h", [data.p, data.s, data.d])
+      ).rows.map((x) => x.h);
+    if (table === "rpc/catalogo")
+      return (await c.query("select catalogo() c")).rows[0].c;
+    if (table === "rpc/reservar") {
+      await c.query("select reservar($1,$2,$3,$4,$5)", [
+        data.p,
+        data.s,
+        data.h,
+        data.n,
+        data.w,
+      ]);
+      return null;
+    }
+    assert(tables.includes(table));
+    if (table === "atendimentos" && method === "POST") {
+      await c.query(
+        "insert into atendimentos(cliente,prof,serv,valor,pagamento,instante) values($1,$2,$3,$4,$5,$6)",
+        [
+          data.cliente,
+          data.prof,
+          data.serv,
+          data.valor,
+          data.pagamento,
+          data.instante,
+        ],
+      );
+      return null;
+    }
+    assert.equal(method, "GET");
+    return (
+      await c.query("select to_jsonb(t) j from " + table + " t")
+    ).rows.map((x) => x.j);
+  });
+  await a.route("**/api.js", (r) =>
+    r.fulfill({
+      contentType: "text/javascript",
+      body: fs
+        .readFileSync("api.js", "utf8")
+        .replace(
+          /export async function loginClient[^]*?export const rpc/,
+          'export const loginClient=async()=>({auth:{getSession:async()=>({data:{session:true}}),onAuthStateChange(){}}}); export const api=(path,data,method=data?"POST":"GET")=>window.localDb(path,data,method); export const rpc',
+        ),
+    }),
+  );
+  const base = "http://127.0.0.1:8091/";
+  await a.goto(base + "agendamento.html?s=" + s);
+  await a.fill("#date", d);
+  const click = async (name) =>
+    a.getByRole("button", { name, exact: true }).first().click();
+  await click("11:00");
+  await a.fill("#client", "Cliente local");
+  await a.fill("#phone", "61900000003");
+  await click("Enviar solicitação");
+  await a.getByText("Solicitação enviada!", { exact: false }).waitFor();
+  await a.goto(base + "caixa.html");
+  await click("Pendentes");
+  await click("Aprovar");
+  await a.waitForSelector("text=Atualizado.");
+  await click("Pendentes");
+  await click("Cancelar");
+  await a.waitForSelector("text=Atualizado.");
+  for (const t of [
+    "Resumo",
+    "Agenda",
+    "Clientes",
+    "Disponibilidade",
+    "Serviços",
+    "Profissionais",
+    "Caixa",
+  ]) {
+    await click(t);
+    assert.equal(
+      await a.evaluate(() => document.documentElement.scrollWidth),
+      375,
+      t,
+    );
+  }
+  await a.getByText("Registrar atendimento").click();
+  await a.fill("[name=cliente]", "Cliente local");
+  await a.fill("[name=valor]", "50");
+  await click("Salvar");
+  await a.waitForSelector("text=Salvo com sucesso.");
+  await click("Filtrar");
+  await a.getByText("Cliente local", { exact: false }).first().waitFor();
+  const download = a.waitForEvent("download");
+  await click("Exportar CSV");
+  assert(
+    fs
+      .readFileSync(await (await download).path(), "utf8")
+      .includes("Cliente local"),
+  );
+  console.log("UI local OK");
+  await b.close();
+  await c.end();
+}
+test().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --wine: #702642;
+  --line: #e8dcdc;
+  --rose: #f8e7e8;
+  color: #39262e;
+  background: #fcf8f5;
+  font: 16px/1.5 system-ui;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header,
+.row,
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+header strong {
+  font: 26px Georgia;
+  letter-spacing: -1px;
+}
+small,
+summary,
+label {
+  font-size: 0.89rem;
+}
+small {
+  color: #795e64;
+}
+main {
+  padding: 24px 0 80px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.7em;
+}
+h1,
+h2 {
+  font: normal clamp(32px, 5vw, 54px)/1.12 Georgia;
+  color: var(--wine);
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: 29px;
+}
+h3 {
+  font-size: 1rem;
+}
+a {
+  color: var(--wine);
+  text-underline-offset: 4px;
+}
+button,
+.link {
+  border: 1px solid var(--wine);
+  background: var(--wine);
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  padding: 10px 17px;
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: 0.18s;
+}
+button:hover,
+.link:hover {
+  box-shadow: 0 4px 12px #70264225;
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: 0.55;
+}
+nav button:not(.on),
+.light {
+  background: white;
+  color: var(--wine);
+  border-color: var(--line);
+}
+nav {
+  margin-bottom: 24px;
+}
+article,
+details,
+form,
+.panel {
+  border-radius: 19px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(15px, 3vw, 28px);
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+summary + * {
+  margin-top: 14px;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #cdbabe;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  padding: 11px;
+  margin-top: 5px;
+  color: inherit;
+}
+input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  accent-color: var(--wine);
+}
+label {
+  display: block;
+  min-width: 0;
+  margin-bottom: 13px;
+  font-weight: 500;
+}
+.grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.grid > * {
+  min-width: 0;
+}
+mark,
+#msg:not(:empty) {
+  background: var(--rose);
+  color: var(--wine);
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+#msg:not(:empty) {
+  position: sticky;
+  top: 6px;
+  z-index: 2;
+  margin: 10px 0;
+  padding: 12px;
+}
+.booking main {
+  max-width: 730px;
+}
+.booking form {
+  padding: clamp(20px, 5vw, 46px);
+  box-shadow: 0 16px 60px #62253e09;
+}
+.booking h2 {
+  margin-top: 16px;
+}
+.booking section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.booking img {
+  width: 82px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 45px 45px 12px 12px;
+}
+#times {
+  margin-bottom: 12px;
+}
+.booking section[hidden],
+[hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding-bottom: 10px;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+  header strong {
+    font-size: 22px;
+  }
+  article form,
+  details form {
+    border: 0;
+    padding: 0;
+  }
+}

@@ -174,6 +174,7 @@ footer h2{font-size:clamp(30px,4.5vw,50px)}
 .faixa2{background:var(--destaque);color:#fff;overflow:hidden;rotate:-1.5deg;margin:50px -20px;padding:16px 0}
 .trilho2{display:flex;gap:34px;align-items:center;width:max-content;animation:corre 40s linear infinite;font:540 clamp(24px,3.4vw,38px) Fraunces,serif;white-space:nowrap}.trilho2 .fr{height:40px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.w,[data-e]{opacity:1;transform:none;color:inherit}.w.ac{color:var(--destaque)}}
+html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-visible{outline:3px solid currentColor}
 </style>
 </head>
 <body>
@@ -230,7 +231,6 @@ footer h2{font-size:clamp(30px,4.5vw,50px)}
   </div>
 </div></section>
 
-<section class="frase"><div class="wrap"><span class="rot" data-e style="text-align:center">Serviços</span><p class="gr" data-t>Fibra de vidro com acabamento natural, [[dg7.png]] esmaltação em gel que seca na hora [[manicure-tradicional.jpg]] e cuidados de estética *feitos* *com* *carinho,* unha por unha. [[dg8.png]]</p></div></section>
 
 <section id="servicos" class="cardapio"><div class="wrap">
   <div class="cabeca">
@@ -298,33 +298,8 @@ footer h2{font-size:clamp(30px,4.5vw,50px)}
 </div></footer>
 <a class="fab" href="https://wa.me/5561993895357?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">&#9990;</a>
 
-<script>
-/* ==========================================================================
-   COMO EDITAR (tudo que muda fica aqui):
-   - Serviços: nome (n), descrição (d), foto (img), selo opcional (tag),
-     profissional opcional (quem) e PREÇO opcional (p, ex.: "R$ 150").
-     Sem preço, a aba Valores mostra "Consulte". Para adicionar um serviço,
-     copie uma linha inteira. A ordem daqui é a ordem no site.
-   - As 5 primeiras fotos de SERVICOS formam o leque do topo.
-   - Equipe e avaliações: mesma ideia, mais abaixo.
-   ========================================================================== */
-const SERVICOS = [
-  { n:"Alongamento em fibra de vidro", d:"Alongamento natural, curvatura perfeita e durabilidade de até 30 dias com manutenção.", img:"alongamento.png", tag:"Mais pedido", p:"" },
-  { n:"Banho de gel", d:"Camada protetora que fortalece, evita quebras e mantém a esmaltação impecável por semanas.", img:"banhodegel.png", tag:"Mais pedido", p:"" },
-  { n:"Esmaltação em gel e cutilagem", d:"Cutilagem com acabamento limpo e gel que seca na hora e não descasca.", img:"esmaltacaoemgel.png", p:"" },
-  { n:"Manicure tradicional", d:"Cutilagem delicada, formato perfeito e esmaltação tradicional.", img:"manicure-tradicional.jpg", p:"" },
-  { n:"Esmaltação em gel nos pés", d:"Cutilagem precisa e gel nos pés, com secagem imediata na cabine.", img:"esmaltacaoemgelnope.png", tag:"Super procurado", p:"" },
-  { n:"Spa dos pés", d:"Higienização, esfoliação, hidratação intensa e massagem relaxante.", img:"dg7.png", p:"" },
-  { n:"Spa labial", d:"Hidratação profunda para lábios macios, uniformes e saudáveis.", img:"dg2.png", p:"" },
-  { n:"Limpeza de pele profunda", d:"Remoção de impurezas com extração delicada e hidratação para devolver a luminosidade.", img:"dg8.png", p:"" },
-  { n:"Extensão de cílios", d:"Fios leves e de alta qualidade, com mapeamento personalizado para o seu olho.", img:"dg5.png", quem:"Ingridy", p:"" },
-  { n:"Tratamentos capilares e escova", d:"Hidratação, nutrição e escova para devolver brilho e movimento aos fios.", img:"dg6.png", quem:"Márcia", p:"" }
-];
-const EQUIPE = [
-  { n:"Dionésia", f:"Nail designer e esteticista", img:"dg1.jpeg", top:true },
-  { n:"Márcia", f:"Cabeleireira", img:"marcia.png" },
-  { n:"Ingridy", f:"Extensão de cílios", img:"ingridy.png" }
-];
+<script type="module">
+import {rpc,esc,photo,money} from './api.js'
 const AVALIACOES = [
   { t:"Faço minhas unhas com ela há anos e não troco por ninguém. Além de ser uma excelente profissional, extremamente caprichosa, cuidadosa e pontual, o atendimento sempre foi impecável.", a:"Bianca Lelis" },
   { t:"A Dionésia entrega qualidade combinada a um tempo de serviço que eu nunca vi igual. Não passo uma semana sem a unha feita e já não abro mão desse cuidado! Recomendo de olhos fechados!", a:"Thaís Carvalho" },
@@ -343,14 +318,25 @@ const CORES = [
 
 /* ===== funcionamento (não precisa mexer) ===== */
 const $ = s => document.querySelector(s);
+async function atualizar(){
+const c=await rpc('catalogo')
+const EQUIPE=c.profissionais.map(p=>({id:p.id,n:esc(p.nome),f:esc(p.especialidade),img:photo(p.foto)}))
+const SERVICOS=c.servicos.map(s=>({id:s.id,n:esc(s.nome),d:esc(s.descricao),img:photo(s.foto),p:money(s.preco),quem:EQUIPE.filter(p=>c.vinculos.some(v=>v.serv===s.id&&v.prof===p.id)).map(p=>p.n).join(', ')}))
 $("#fan").innerHTML = SERVICOS.slice(0, 5).map((s, i) =>
-  `<a class="fc" href="${AGENDAR}" style="--i:${i};--x:calc(var(--cw)*${(i - 2) * .62});--y:${Math.abs(i - 2) * 14}px;--r:${(i - 2) * 8}deg"><img src="${s.img}" alt="${s.n}"><b>${s.n}</b></a>`).join("");
+  `<a class="fc" href="${AGENDAR}?s=${s.id}" style="--i:${i};--x:calc(var(--cw)*${(i - 2) * .62});--y:${Math.abs(i - 2) * 14}px;--r:${(i - 2) * 8}deg"><img src="${s.img}" alt="${s.n}"><b>${s.n}</b></a>`).join("");
 $("#grade").innerHTML = SERVICOS.map(s =>
-  `<article class="sv"><div class="im"><img src="${s.img}" alt="${s.n}" loading="lazy">${s.tag ? `<em>${s.tag}</em>` : ""}</div><div class="t"><h3>${s.n}</h3><p>${s.d}${s.quem ? ` Com ${s.quem}.` : ""}</p><a href="${AGENDAR}">Agendar</a></div></article>`).join("");
+  `<article class="sv"><div class="im"><img src="${s.img}" alt="${s.n}" loading="lazy">${s.tag ? `<em>${s.tag}</em>` : ""}</div><div class="t"><h3>${s.n}</h3><p>${s.d}${s.quem ? ` Com ${s.quem}.` : ""}</p><a href="${AGENDAR}?s=${s.id}">Agendar</a></div></article>`).join("");
 $("#n0").textContent = SERVICOS.length;
 $("#val").innerHTML = SERVICOS.map(s => `<li><span>${s.n}</span><i></i>${s.p ? `<b>${s.p}</b>` : "<small>Consulte</small>"}</li>`).join("");
 $("#eq").innerHTML = EQUIPE.map(p =>
-  `<div class="pessoa" data-e><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" style="${p.top ? "" : "object-position:center"}"></div><h3>${p.n}</h3><p>${p.f}</p><a href="${AGENDAR}">Agendar com ${p.n}</a></div>`).join("");
+  `<div class="pessoa"><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" style="${p.top ? "" : "object-position:center"}"></div><h3>${p.n}</h3><p>${p.f}</p><a href="${AGENDAR}?p=${p.id}">Agendar com ${p.n}</a></div>`).join("");
+
+if(!SERVICOS.length) $("#grade").textContent="Nenhum serviço disponível."
+}
+function carregar(){atualizar().catch(()=>$("#grade").textContent="Não foi possível carregar o catálogo. Recarregue a página.")}
+carregar()
+window.addEventListener("pageshow",e=>{if(e.persisted) carregar()})
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) carregar()})
 const cards = AVALIACOES.map(r => `<div class="rv"><s>★★★★★</s><p>${r.t}</p><b>${r.a} · Google</b></div>`).join("");
 $("#trilho").innerHTML = cards + cards;
 const unhas = a => a.map((c, i) => `<button class="unha" style="--c:${c.c};--o:${Math.round(Math.sin(i * .8) * 14)}" data-n="${c.n}" aria-label="${c.n}"></button>`).join("");
@@ -361,7 +347,7 @@ document.addEventListener("click", e => {
   document.querySelectorAll(".unha.on").forEach(x => x !== u && x.classList.remove("on"));
   if (u) u.classList.toggle("on");
 });
-const FAIXA = ["Agende seu horário", "Esmaltação em gel", "Fibra de vidro", "Spa dos pés", "Cílios", "Limpeza de pele"];
+const FAIXA = ["Agende seu horário","DG Nails","Dionésia Guarino"]
 const fx = FAIXA.map((t, i) => `<span>${t}</span><svg class="fr" viewBox="0 0 60 100" style="--c:#fff" aria-hidden="true"><use href="#frasco"/></svg>`).join("");
 $("#faixa2").innerHTML = fx + fx;
 
