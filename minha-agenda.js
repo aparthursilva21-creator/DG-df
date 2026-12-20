@@ -183,6 +183,10 @@ function readLink() {
   clear();
   add(fragment);
 }
+if ($("consultar")) {
+  $("consultar").disabled = false;
+  $("consultar").textContent = "Abrir atendimento";
+}
 readLink();
 addEventListener("hashchange", readLink);
 addEventListener("pagehide", clear);

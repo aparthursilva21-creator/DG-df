@@ -315,10 +315,12 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await click("Continuar");
   await click("Enviar solicitação");
   await a.waitForSelector("#receipt");
+  assert(await a.isVisible("#follow"));
   await shot("comprovante");
   const privateLink = await a.getAttribute("#follow", "href");
   await a.click("#follow");
   await a.waitForSelector("text=Aguardando confirmação");
+  assert(await a.isEnabled("#consultar"));
   assert(!a.url().includes("#"));
   assert(!(await a.locator("[data-event]").count()));
   const wa = new URL(await a.getAttribute("#reservas a", "href"));
