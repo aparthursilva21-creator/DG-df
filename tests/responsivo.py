@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 sizes = [(320,568),(360,640),(375,667),(390,844),(414,896),(430,932),(480,800),
          (768,1024),(1024,768),(1280,720),(1366,768),(1440,900),(1600,900),
-         (1920,1080),(1920,720),(1600,640),(1366,600)]
+         (1920,1080),(1920,720),(1600,640),(1366,600),(568,320),(480,741)]
 url = os.getenv('DG_URL','http://127.0.0.1:8091/')
 out = os.getenv('DG_SHOTS')
 errors = []
@@ -42,6 +42,8 @@ with sync_playwright() as api:
               }
               return bad;
             }''')
+            if abs(page.locator('#sobre').bounding_box()['y'] - h) > 1:
+                errors.append((w,h,'A capa deve ocupar exatamente a primeira tela'))
             bottle = page.locator('.studio').bounding_box()
             if bottle['y'] < 0 or bottle['y']+bottle['height']>h:
                 errors.append((w,h,'frasco'))

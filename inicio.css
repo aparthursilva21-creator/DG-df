@@ -36,7 +36,8 @@ nav a[aria-current]{background:var(--vinho);color:white}
   align-items:center;
   margin:auto;
   max-width:min(2000px,256svh);
-  min-height:clamp(470px,min(42.65vw,99svh),850px);
+  min-height:100vh;
+  min-height:100dvh;
   padding:var(--topo) 0 clamp(48px,6svh,68px);
   font-size:clamp(12px,min(1vw,1.95svh),20px);
 }
@@ -45,7 +46,7 @@ nav a[aria-current]{background:var(--vinho);color:white}
   justify-self:center;
   left:8%;
   width:62%;
-  height:clamp(314px,min(34vw,75svh),680px);
+  height:clamp(314px,min(41vw,72svh),780px);
 }
 .produto{position:absolute;inset:0;border:none;width:100%;padding:0;background:none;cursor:pointer;color:inherit}
 .polish{height:100%;width:100%;object-fit:contain;rotate:-13deg}
@@ -104,7 +105,7 @@ nav a[aria-current]{background:var(--vinho);color:white}
   #nav{display:none}
   #nav.aberto{display:grid;grid-template-columns:1fr 1fr;position:absolute;inset:100% 0 auto;gap:4px;padding:10px 4% 18px;background:#f4dfd2;font-size:15px;box-shadow:0 14px 22px #5c1b1214}
   #nav a{padding:12px}
-  .capa{grid-template-columns:40% 60%;min-height:clamp(460px,57vw,560px)}
+  .capa{grid-template-columns:40% 60%}
   .apresentacao{width:95%;font-size:clamp(11px,1.25vw,13px);padding-top:0}
   .lema{width:75%}
   .intro{font-size:16px}
@@ -117,7 +118,7 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .historia .rot{font-size:1.3em}
   .qualidades li{gap:.6em}
 }
-@media(max-width:760px){
+@media(max-width:760px), (max-width:1080px) and (orientation:portrait){
   :root{--topo:clamp(56px,8svh,68px)}.barra{width:91%}
   .barra .logo{font-size:clamp(17px,4.2vw,23px)}
   .atalho{display:none}
@@ -125,10 +126,10 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .capa{
     display:flex;flex-direction:column;max-width:none;
     font-size:clamp(11px,3vw,14px);
-    padding:var(--topo) 0 clamp(16px,3svh,34px);
-    min-height:0;
+    padding:var(--topo) 0 clamp(12px,2.5svh,34px);
+    justify-content:center;
   }
-  .studio{position:relative;inset:auto;width:100%;height:clamp(155px,min(81vw,37svh),355px)}
+  .studio{position:relative;inset:auto;width:100%;height:clamp(155px,min(90vw,41svh),410px)}
   .studio:before{width:54%;left:23%;bottom:0}
   .produto{width:60%;left:20%}
   .tons{left:50%;transform:translateX(-50%);bottom:0}
@@ -141,6 +142,8 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .intro{font-size:1.3em;max-width:26em;margin:1em auto}
   .hero .acoes{justify-content:center;gap:.65em;margin-top:1.3em}
   .hero .btn{font-size:clamp(13px,3.25vw,15px);padding:.9em .7em;gap:.35em;min-height:46px}
+}
+@media(max-width:760px){
   .sobre{grid-template-columns:1fr;gap:0;font-size:16px}
   .sobre .foto{aspect-ratio:1.5}
   .historia{padding:1.8em 6%}
@@ -170,14 +173,14 @@ nav a[aria-current]{background:var(--vinho);color:white}
 }
 @media(min-width:761px) and (max-height:570px){
   :root{--topo:60px}
-  .capa{padding-bottom:40px;min-height:0;max-width:1400px}
+  .capa{padding-bottom:40px;max-width:1400px}
   .studio{height:300px}
   .apresentacao{padding-top:0;font-size:11px}
   .hero .acoes{margin-top:1em}
 }
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){
   :root{--topo:52px}
-  .capa{display:grid;grid-template-columns:37% 63%;min-height:0;padding:var(--topo) 0 14px}
+  .capa{display:grid;grid-template-columns:37% 63%;padding:var(--topo) 0 10px}
   .studio{height:min(66svh,290px);width:100%}
   .produto{width:85%;left:7.5%}
   .apresentacao{font-size:11px;text-align:left;width:96%;margin:0}
@@ -189,19 +192,42 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .lema{font-size:12px;letter-spacing:.25em}
   .descer{left:8%;bottom:0}
 }
+.hero h1 span{display:block}
 @media(prefers-reduced-motion:no-preference){
-  .studio{--subida:clamp(10px,1.8svh,17px)}
-  .polish{animation:chegada 1.22s cubic-bezier(.16,.76,.24,1) both,flutuar 2.65s 1.22s ease-in-out infinite alternate}
-  .studio:before{animation:profundidade 2.65s 1.22s ease-in-out infinite alternate}
+  .studio{--subida:clamp(12px,2.1svh,21px);--entrada:1.28s;--ciclo:2.55s}
+  .polish{
+    animation:chegada var(--entrada) cubic-bezier(.18,.74,.22,1) both,
+      flutuar var(--ciclo) var(--entrada) ease-in-out infinite alternate;
+  }
+  .studio:before{
+    animation:pouso var(--entrada) ease-out both,
+      profundidade var(--ciclo) var(--entrada) ease-in-out infinite alternate;
+  }
   .studio.pausa:before,.studio.pausa .polish{animation-play-state:paused}
-  @keyframes chegada{from{rotate:15deg;scale:.88;opacity:.1}to{rotate:-13deg;scale:1;opacity:1}}
+  @keyframes chegada{
+    from{rotate:24deg;scale:.78;transform:translate(-12%,10%);opacity:0}
+    46%{opacity:1}
+    to{rotate:-13deg;scale:1;transform:translate(0,0);opacity:1}
+  }
   @keyframes flutuar{from{translate:0 0}to{translate:0 calc(-1 * var(--subida))}}
-  @keyframes profundidade{to{opacity:.63;scale:.84}}
-  .apresentacao>*{animation:revelar .67s var(--sai) backwards}
-  .apresentacao h1{animation-delay:.09s}
-  .apresentacao .lema{animation-delay:.16s}
-  .apresentacao .intro{animation-delay:.22s}
-  .apresentacao .acoes{animation-delay:.29s}
+  @keyframes pouso{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+  @keyframes profundidade{from{opacity:1;scale:1}to{opacity:.55;scale:.8}}
+  .cidade,.lema,.intro,.hero .acoes a,.descer{animation:revelar .62s var(--sai) backwards}
+  .cidade:after,.lema:after{transform-origin:left;animation:tracar .85s .32s var(--sai) backwards}
+  @keyframes tracar{from{transform:scaleX(0)}}
+  .hero h1 span{animation:titulo .84s .09s cubic-bezier(.2,.75,.22,1) backwards}
+  .hero h1 span+span{animation-delay:.23s}
+  @keyframes titulo{
+    from{opacity:0;transform:translateY(.35em);clip-path:inset(-30% -10% 100%)}
+    to{opacity:1;transform:none;clip-path:inset(-30% -10% -30%)}
+  }
+  .apresentacao .lema{animation-delay:.36s}
+  .apresentacao .intro{animation-delay:.46s}
+  .hero .acoes a{animation-delay:.56s}
+  .hero .acoes a+a{animation-delay:.65s}
+  .descer{animation-delay:.8s}
+  .descer svg{animation:convite 1.65s 1.25s ease-in-out 2}
+  @keyframes convite{50%{translate:0 5px}}
   @keyframes revelar{from{opacity:0;transform:translateY(17px)}}
   .sv.in,.pessoa.in,.bl.in{animation:revelar .58s var(--sai) backwards}
   .sv:nth-child(even).in,.pessoa:nth-child(2).in{animation-delay:.08s}
