@@ -44,3 +44,10 @@ export const br = (x) =>
   x.slice(0, 10).split("-").reverse().join("/") + " " + x.slice(11, 16);
 export const price = (item) =>
   (item.a_partir ? "A partir de " : "") + money(item.preco);
+
+export async function watchAgenda(refresh){
+ const {createClient}=await import("./auth.js");
+ const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"dg-public"}});
+ client.channel("vagas").on("postgres_changes",{event:"UPDATE",schema:"public",table:"revisao_agenda"},refresh)
+ .subscribe(state=>{if(state==="SUBSCRIBED")refresh()});
+}

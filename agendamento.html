@@ -14,9 +14,11 @@
 <div id="days"></div><p id="hint" aria-live="polite"></p></section>
 <section><h2 id="date"></h2><div id="times" class="row" aria-live="polite"></div></section>
 <section><h2>Como podemos falar com você?</h2>
+<div class="row"><button class="light" type="button" hidden id="unlock">Usar dados salvos</button><button class="light" type="button" hidden id="forget">Esquecer neste aparelho</button></div><p id="saved" role="status"></p>
 <label>Nome<input id="client" autocomplete="name" required minlength="2" maxlength="100"></label>
 <label>WhatsApp com DDD<input id="phone" type="tel" required autocomplete="tel" maxlength="22"></label>
-<label><input id="notify" type="checkbox"> Quero receber confirmação e lembretes automáticos pelo WhatsApp quando disponíveis. Posso retirar a autorização com o estúdio.</label></section>
+<button hidden type="button" class="light" id="saveContact">Guardar neste aparelho com chave de acesso</button>
+<label><input id="notify" type="checkbox"> Quero receber atualizações do pedido, confirmação, cancelamento e lembretes automáticos pelo WhatsApp quando disponíveis. Posso retirar a autorização com o estúdio.</label></section>
 <section><h2>Revise sua solicitação</h2><p id="review"></p><p>Ao enviar, você concorda com os <a href="termos.html" target="_blank">termos</a> e a <a href="politica.html" target="_blank">política de agendamento</a>. Consulte a <a href="privacidade.html" target="_blank">privacidade</a>.</p></section>
 <div class="spread"><button class="light" type="button" id="back">Voltar</button><button id="go">Continuar</button></div></form></main>
 <script type="module" src="booking.js"></script>

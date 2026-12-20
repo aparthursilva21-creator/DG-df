@@ -51,6 +51,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await c.query("grant execute on function dg.especial,dg.pascoa to authenticated");
   await c.query(fs.readFileSync("tests/fluxos.sql", "utf8"));
   await c.query(fs.readFileSync("tests/ecossistema.sql","utf8"));
+  await c.query("select set_config('test.uid',id::text,false) from profiles"); await c.query(fs.readFileSync("tests/gestao.sql","utf8"));
   console.log("SQL OK");
   const p = "10000000-0000-4000-8000-000000000001",
     s = "20000000-0000-4000-8000-000000000001";
@@ -103,12 +104,18 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
     executablePath: "/usr/bin/chromium",
     args: ["--no-sandbox"],
   });
-  const a = await b.newPage({ viewport: { width: 375, height: 810 } });
-  a.setDefaultTimeout(4500);
+  const a = await b.newPage({ locale:"pt-BR",viewport: { width: 375, height: 810 } });
+  a.setDefaultTimeout(6500);
+  const shot=async(name)=>{
+    if(!process.env.DG_SHOTS)return;
+    await a.screenshot({path:process.env.DG_SHOTS+"/"+name+".png",animations:"disabled",fullPage:!(await a.locator("dialog").count())});
+  };
   a.on("pageerror", (e) => console.error(e.message));
+  a.on("console",m=>{if(m.type()==="warning") console.log(m.text().slice(0,50))});
   a.on("dialog", (x) => x.accept());
   const tables = [
     "mensagens",
+    "pedidos_privacidade",
     "profiles",
     "profissionais",
     "servicos",
@@ -151,6 +158,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
       ]);
       return null;
     }
+    if(table==="rpc/salvar_agenda")return (await c.query("select salvar_agenda($1::jsonb,$2)",[JSON.stringify(data.itens),data.importar])).rows[0].salvar_agenda;
     assert(tables.includes(table));
     if (table === "atendimentos" && method === "POST") {
       await c.query(
@@ -182,7 +190,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
         ),
     }),
   );
-  const base = "http://127.0.0.1:8091/";
+  const base = "http://localhost:8091/";
   await a.goto(base + "agendamento.html?s=" + s);
   await a.waitForSelector("#service");
   assert.match(await a.innerText("#info"), /120 min/);
@@ -191,7 +199,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   assert(!/R\$/.test(await a.innerText("body")));
   await click("Continuar");
   await a.waitForSelector("#days button");
-  if(!(await a.locator("#days button:enabled").count()))await a.click("#next");
+  if((await a.innerText("#month"))!==new Date(d+"T12:00Z").toLocaleDateString("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"}))await a.click("#next");
   await a.locator("#days button:enabled").first().click();
   await click("11:00");
   await a.fill("#client", "Cliente local");
@@ -199,6 +207,17 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await click("Continuar");
   await a.waitForSelector("text=Confira seu nome");
   await a.fill("#phone", "61900000003");
+  if(process.env.DG_PASSKEY){
+    const session=await a.context().newCDPSession(a);
+    await session.send("WebAuthn.enable");
+    await session.send("WebAuthn.addVirtualAuthenticator",{options:{protocol:"ctap2",ctap2Version:"ctap2_1",transport:"internal",hasResidentKey:true,hasUserVerification:true,isUserVerified:true,hasPrf:true,automaticPresenceSimulation:true}});
+    await a.click("#saveContact");
+    await a.waitForSelector("#unlock");
+    await a.fill("#client","");await a.fill("#phone","");
+    await a.click("#unlock");await a.waitForFunction(()=>document.getElementById("phone").value==="61900000003");
+    assert.equal(await a.inputValue("#client"),"Cliente local");
+    await a.click("#forget");console.log("Passkey OK");
+  }
   await a.check("#notify");
   await click("Continuar");
   await click("Voltar");
@@ -212,9 +231,45 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await a.waitForSelector("text=Atualizado.");
   assert.equal((await c.query("select * from mensagens where estado='pendente'")).rowCount,3);
   await click("Resumo");
-  await a.locator("article").filter({hasText:"Cliente local"}).getByRole("button",{name:"Cancelar"}).first().click();
+  await a.locator(".event").filter({hasText:"Cliente local"}).first().click();
+  await click("Cancelar agendamento");
+  await shot("cancelamento");
+  await click("Confirmar cancelamento");
   await a.waitForSelector("text=Atualizado.");
-  assert.equal((await c.query("select * from mensagens where estado='cancelada'")).rowCount,3);
+  assert.equal((await c.query("select * from mensagens where estado='cancelada' and tipo<>'pedido'")).rowCount,3);
+  assert((await c.query("select * from horarios($1,$2,$3) h where h='11:00'",[p,s,d])).rowCount===1);
+  await click("Agenda");
+  await a.fill('[name=diaAgenda]',d);
+  await click("+ Novo agendamento");
+  await a.fill("[data-find]","61900000003");
+  await a.locator(".results button").first().click();
+  assert.equal(await a.inputValue("[name=n]"),"Cliente local");
+  await a.selectOption('dialog [name=s]',s);
+  await a.locator("dialog .slot").filter({hasText:"11:00"}).click();
+  await a.fill("dialog [name=notas]","Sem envio de mensagens");
+  await a.setViewportSize({width:1280,height:1050});
+  await a.locator("dialog").evaluate(x=>x.scrollTop=0);
+  await shot("novo-agendamento");
+  await a.setViewportSize({width:375,height:810});
+  await click("Criar confirmado");
+  await a.waitForSelector("text=Salvo com sucesso.");
+  assert.equal((await c.query("select * from agendamentos where origem='painel' and status='confirmado' and consentimento is null")).rowCount,1);
+  await a.waitForSelector("#openSlots b");
+  await shot("agenda-celular");
+  await a.setViewportSize({width:1440,height:950});
+  await click("Ver semana");
+  await a.waitForSelector("#openSlots b");
+  await shot("agenda-computador");
+  await click("Clientes");
+  await shot("clientes");
+  await a.fill("#search","61900000003");
+  await a.locator(".person").first().click();
+  await shot("detalhes-cliente");
+  await click("Fechar");
+  await click("Resumo");
+  await a.waitForSelector("#openSlots b");
+  await shot("dashboard");
+  await a.setViewportSize({width:375,height:810});
   await click("Agenda");await click("Ver mês");await a.waitForSelector(".month");
   for (const t of [
     "Relatórios",

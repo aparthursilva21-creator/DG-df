@@ -97,3 +97,28 @@ async function init(){
  service.onchange=providers;prof.onchange=choose;providers();form.hidden=false;show(0);
 }
 init().catch(e=>msg.textContent=e.message);
+
+import {contact} from "./contato.js";
+contact();
+let refreshTimer;
+function refresh(){
+ clearTimeout(refreshTimer);
+ refreshTimer=setTimeout(async()=>{
+  if(!catalog||form.hidden||form.inert||document.hidden)return;
+  if(step===1)return calendar();
+  if(step===2)return slots();
+  if(step===0){
+   try{
+    const data=await rpc("catalogo");
+    if(step!==0||!data.servicos.length)return;
+    const prior=service.value;catalog=data;
+    service.replaceChildren(...data.servicos.map(s=>new Option(s.nome,s.id,false,s.id===prior)));
+    providers();
+   }catch{msg.textContent="Não foi possível atualizar. Tente novamente."}
+  }
+ },300);
+}
+document.addEventListener("visibilitychange",refresh);
+window.addEventListener("pageshow",e=>{if(e.persisted)refresh()});
+setInterval(refresh,60000);
+import("./api.js").then(mod=>mod.watchAgenda?.(refresh)).catch(()=>{});

@@ -1,6 +1,36 @@
 // Agendador privado. O segredo de invocação é independente da chave da API.
 const env = (k:string) => Deno.env.get(k) || "";
 Deno.serve(async req=>{
+  const query=new URL(req.url).searchParams;
+  if(req.method==="GET" && env("WA_VERIFY") && query.get("hub.mode")==="subscribe" &&
+    query.get("hub.verify_token")===env("WA_VERIFY")){
+    return new Response(query.get("hub.challenge"),{headers:{"Content-Type":"text/plain"}});
+  }
+  const webhook=req.headers.get("x-hub-signature-256");
+  if(webhook && env("WA_APP_SECRET") && env("WA_PHONE_ID")){
+    if(!/^sha256=[a-f0-9]{64}$/.test(webhook))return new Response(null,{status:403});
+    const raw=await req.arrayBuffer();
+    const hmac=await crypto.subtle.importKey("raw",new TextEncoder().encode(env("WA_APP_SECRET")),
+      {name:"HMAC",hash:"SHA-256"},false,["verify"]);
+    const sig=Uint8Array.from(webhook.slice(7).match(/../g)!,x=>parseInt(x,16));
+    if(!await crypto.subtle.verify("HMAC",hmac,sig,raw))return new Response(null,{status:403});
+    try{
+      const payload=JSON.parse(new TextDecoder().decode(raw));
+      for(const entry of payload.entry||[])for(const change of entry.changes||[]){
+        if(change.value?.metadata?.phone_number_id!==env("WA_PHONE_ID"))continue;
+        for(const status of change.value.statuses||[]){
+          if(!["sent","delivered","read","failed"].includes(status.status)||!/^[-a-zA-Z0-9._+=/]+$/.test(status.id))continue;
+          const key=env("SUPABASE_SERVICE_ROLE_KEY");
+          const guard=status.status==="read"?"":status.status==="delivered"?"&or=(entrega.is.null,entrega.neq.read)":"&or=(entrega.is.null,entrega.eq.sent)";
+          const r=await fetch(env("SUPABASE_URL")+"/rest/v1/mensagens?referencia=eq."+encodeURIComponent(status.id)+guard,{
+            method:"PATCH",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},
+            body:JSON.stringify({entrega:status.status,atualizado:new Date().toISOString()})});
+          if(!r.ok)throw Error();
+        }
+      }
+      return new Response("ok");
+    }catch{return new Response(null,{status:500})}
+  }
   const secret=env("DG_CRON");
   if(req.method!=="POST" || !secret || req.headers.get("x-dg-cron")!==secret)
     return new Response(null,{status:403});
@@ -23,7 +53,7 @@ Deno.serve(async req=>{
       if(!(await db(path+"&select=id")).length)continue;
       let referencia=null;
       try{
-        const parameters=[m.nome,m.dia,m.hora,m.servico].map(text=>({type:"text",text:text.replace(/\s+/g," ").trim()}));
+        const parameters=(m.tipo==="retorno"?[m.nome]:[m.nome,m.dia,m.hora,m.servico,m.profissional]).map((text:string)=>({type:"text",text:text.replace(/\s+/g," ").trim()}));
         const response=await fetch("https://graph.facebook.com/"+version+"/"+sender+"/messages",{
           method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
           signal:AbortSignal.timeout(8000),
