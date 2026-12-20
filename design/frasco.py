@@ -4,7 +4,7 @@ from mathutils import Vector
 b.ops.wm.read_factory_settings(use_empty=True)
 sc=b.context.scene
 sc.render.engine='CYCLES';sc.cycles.samples=34;sc.cycles.sample_clamp_indirect=3;sc.cycles.use_denoising=False
-sc.render.film_transparent=False;sc.render.resolution_x=990;sc.render.resolution_y=920;sc.render.resolution_percentage=100
+sc.render.film_transparent=True;sc.render.resolution_x=990;sc.render.resolution_y=920;sc.render.resolution_percentage=100
 sc.world=b.data.worlds.new('studio');sc.world.color=(.43,.36,.31)
 def mat(name,c,r=.2,metal=0,glass=0):
  a=b.data.materials.new(name);a.use_nodes=True;p=a.node_tree.nodes.get('Principled BSDF')
@@ -64,17 +64,20 @@ def plaster(name,color):
  return a
 stone=plaster('Travertino',(.78,.577,.446))
 cyl(2.68,-1.7,1.7,.045,stone)
+# Preserve studio reflections while exposing only the bottle to the camera.
+next(obj for obj in sc.objects if obj.active_material == stone).visible_camera=False
 b.context.object.location.x=-.35
 wall=plaster('Argila',(.81,.54,.412))
 b.ops.mesh.primitive_plane_add(size=80,location=(0,4,2),rotation=(m.pi/2,0,0))
 b.context.object.data.materials.append(wall)
+b.context.object.visible_camera=False
 # Studio flags casting diagonal shadows on the wall
 for x,z,width in [(-4,4,.8),(-2,6,.19),(2,7,1.1)]:
  b.ops.mesh.primitive_cube_add(location=(x,2,z));o=b.context.object;o.scale=(width,.04,9);o.rotation_euler.y=.75;o.visible_camera=False;o.visible_glossy=False
 for x,y,z,w,h,e in [(-6,-4,7,1.5,1.5,1920),(4,-.5,4,.6,6,170),(-4,-1,3,.56,5,95),(1,3,5,3,3,190)]:
  b.ops.object.light_add(type='AREA',location=(x,y,z));o=b.context.object;o.data.energy=e;o.data.shape='RECTANGLE';o.data.size=w;o.data.size_y=h;aim(o,(0,0,2))
 b.ops.object.camera_add(location=(-3.5,-16,4.48));sc.camera=b.context.object;aim(sc.camera,(0,0,2.02));sc.camera.data.lens=83
-sc.render.image_settings.file_format='WEBP';sc.render.image_settings.color_mode='RGB';sc.render.image_settings.quality=91
+sc.render.image_settings.file_format='WEBP';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.quality=91
 import os
 sc.render.filepath=os.path.abspath('assets/studio-'+shade+'.webp')
 # Edge-preserving studio composite
