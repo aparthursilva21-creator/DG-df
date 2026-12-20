@@ -346,6 +346,14 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await request.waitFor();
   console.log("Resumo local (ms)", Date.now() - startDashboard);
   await shot("pedidos");
+  if (process.env.DG_SHOTS) {
+    for (const width of [320,360,375,390,414,430,480,768,1024,1280,1366,1440,1600,1920]) {
+      await a.setViewportSize({width, height: width < 768 ? 700 : 900});
+      if (await a.evaluate(() => document.documentElement.scrollWidth > innerWidth))
+        throw new Error("Resumo ultrapassou a largura de " + width);
+      await shot("resumo-" + width);
+    }
+  }
   await a.setViewportSize({ width: 1366, height: 860 });
   await shot("resumo-desktop");
   await a.setViewportSize({ width: 375, height: 810 });

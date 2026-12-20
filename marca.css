@@ -1,20 +1,37 @@
+@font-face{font-family:Cormorant;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(assets/fonts/dm.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --vinho:#630d21;
+  --destaque:var(--vinho);
+  --tinta:#451a19;
+  --apoio:#623633;
+  --fundo:#fff5ed;
+  --cartao:#fffaf6;
+  --painel:#f4ded2;
+  --faixa:#eed0c1;
+  --serif:Cormorant,Georgia,serif;
+  --base:clamp(12px,1vw,20px);
+  --topo:clamp(72px,min(6.2vw,12svh),110px);
+  --linha:#e5cabc;
+  --sombra:0 10px 30px #6224160a;
+}
 @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
-.logo,.booking header .logo{font:500 clamp(20px,2vw,28px)/1.1 Fraunces,Georgia,serif;letter-spacing:.02em;color:#24191b;text-decoration:none}
+.logo,.booking header .logo{font:500 clamp(20px,2vw,28px)/1.1 var(--serif);letter-spacing:.02em;color:#24191b;text-decoration:none}
 .logo small{display:block;font:500 10px/1.6 "Inter Tight",sans-serif;letter-spacing:.22em}
 .legal,.redes{display:flex;gap:18px;flex-wrap:wrap}.legal{padding:24px 0;font-size:15px}.legal a:hover{text-decoration:underline}
 .redes img{width:23px;height:23px}.redes a:hover img,.fab img{filter:brightness(0) invert(1)}
 a.fab{background:#167a50;display:grid;place-items:center;position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;width:56px;height:56px;padding:0;border-radius:50%;box-shadow:0 6px 22px #27423240;transition:transform .22s;z-index:20}
 .fab img{width:30px;height:30px}.fab:hover{transform:translateY(-3px)}
-.booking{--wine:#342026;background:#f6f3ee;color:#23191b;font:16px/1.55 "Inter Tight",sans-serif}
-.booking h1,.booking h2{font:500 clamp(29px,4vw,46px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.025em}
-.booking h2{font-size:24px}.booking a{color:inherit}
+.booking{--wine:var(--vinho);background:linear-gradient(155deg,#f6dfd1,transparent 460px),var(--fundo);color:var(--tinta);font:16px/1.6 DM,sans-serif}
+.booking h1,.booking h2{font:500 clamp(29px,4vw,46px)/1.1 var(--serif);letter-spacing:-.025em}
+.booking h2{font-size:clamp(26px,4vw,32px)}.booking a{color:inherit}
 .booking main{max-width:730px;margin:4vh auto 10vh;min-height:55vh}
 .booking form,.booking article{background:#fffdf9;border-radius:24px;padding:clamp(16px,4vw,36px)}
-.booking footer{background:#ece6dd;padding:36px 6% 84px}.booking .rod,.booking .mini,.spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.booking footer{background:var(--painel);padding:36px 6% 84px}.booking .rod,.booking .mini,.spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .booking button{border-radius:28px;transition:background .2s}.booking button:disabled{opacity:.45;cursor:default}
-.booking progress{width:100%;height:7px;accent-color:#ac423a}
-.booking section{animation:appear .24s ease-out;border:0}
+.booking progress{width:100%;height:7px;accent-color:var(--vinho)}
+.booking section{animation:appear .38s ease-out;border:0}
 @keyframes appear{from{opacity:.3;transform:translateY(5px)}}
 #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:18px 0}
 #days button{padding:0;min-width:0;background:#f5d9cf;color:#552e28}
@@ -36,7 +53,38 @@ a.fab{background:#167a50;display:grid;place-items:center;position:fixed;bottom:m
   .booking:has(form){position:relative}
   .booking:has(form) .fab{position:absolute;bottom:18px}
 }
-::view-transition-old(root), ::view-transition-new(root){animation-duration:160ms}
+::view-transition-old(root), ::view-transition-new(root){animation-duration:290ms}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){animation:none!important}
+}
+
+.booking header{gap:12px;flex-wrap:wrap}
+.booking header .logo,.booking h1,.booking h2{color:var(--vinho)}
+.booking header .logo{font-size:clamp(20px,3vw,30px)}
+.booking h1{font-size:clamp(36px,5vw,52px)}
+.booking article,.booking form{border-color:var(--linha);box-shadow:var(--sombra);background:var(--cartao)}
+.booking article form{background:transparent;border:0;box-shadow:none;padding:0}
+.booking footer .redes a{display:grid;place-items:center;border-radius:50%;background:var(--vinho);width:44px;height:44px}
+.booking .redes img,.booking .fab img{object-fit:contain;border-radius:0;filter:brightness(0) invert(1)}
+.booking main>small,#step,.booking article>small{color:var(--vinho);letter-spacing:.1em;font-weight:600}
+.booking #review{background:var(--fundo)}
+.booking #go{padding-inline:26px}
+.booking select,.booking input:not([type=checkbox]){border-color:#ceb2a4;border-radius:13px}
+.booking form:has(#days) section{padding-block:8px}
+.booking #days button:disabled{opacity:1}
+.booking :focus-visible{outline-color:var(--vinho)}
+.booking main:has(#acesso){padding-bottom:72px}
+@media(max-width:560px){
+ .booking main{margin:18px auto 56px}
+ .booking header{padding:14px 0}
+ .booking header .logo{max-width:none}
+ .booking footer .rod h2{font-size:22px}
+ .booking .legal{display:grid;gap:8px}
+ .booking #days button{border-radius:10px}
+ .booking #days small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .btn,button{transition:background-color .22s,box-shadow .22s,transform .22s}
+ .btn:hover{transform:translateY(-2px)}
+ .btn:active{transform:scale(.97)}
 }
