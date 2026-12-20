@@ -231,73 +231,81 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="inicio.css">
 </head>
-<body>
+<body id="inicio">
 <header id="topo">
-  <div class="wrap barra">
-    <a class="logo" href="#"><span>DIONÉSIA GUARINO<small>NAILS &amp; ESTÉTICA · DF</small></span></a>
-    <nav id="nav"><a class="mobile-agenda" href="minha-agenda.html">Minha Agenda</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#cartela">Cores</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#local">Localização</a></nav>
-    <a class="btn escuro" href="minha-agenda.html">Minha Agenda</a>
-    <button class="menu" id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+  <div class="barra">
+    <a class="logo" href="#inicio">
+      <span class="monograma" aria-hidden="true">D<i>G</i></span>
+      <span>DIONÉSIA GUARINO<small>NAILS &amp; ESTÉTICA</small></span>
+    </a>
+    <nav id="nav" aria-label="Principal">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#cartela">Esmaltes</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#local">Localização</a>
+      <a class="mobile" href="#equipe">Equipe</a>
+      <a class="mobile" href="minha-agenda.html">Consultar pedido</a>
+    </nav>
+    <div class="atalho"><a class="btn escuro solicitar" href="agendamento.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Agendar Horário</a></div>
+    <button class="menu" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+    </button>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" aria-labelledby="nome">
   <div class="capa">
-          <div class="studio">
-            <img
-              src="assets/studio-vinho.webp"
-              width="990"
-              height="920"
-              fetchpriority="high"
-              class="polish"
-              alt="Frasco de esmalte Dionésia Guarino em tom vinho"
-            />
-            <div class="tons" role="group" aria-label="Escolha a cor do frasco">
-              <button
-                data-cor="vinho"
-                aria-label="Vinho"
-                aria-pressed="true"
-              ></button>
-              <button
-                data-cor="rose"
-                aria-label="Rosé"
-                aria-pressed="false"
-              ></button>
-              <button
-                data-cor="nude"
-                aria-label="Nude"
-                aria-pressed="false"
-              ></button>
-              <span aria-live="polite">Vinho</span>
-            </div>
-          </div>
-    <div class="wrap">
-    <span class="nota">Samambaia Norte · DF</span>
-    <h1 data-t>Unhas impecáveis por até *30 dias*</h1>
-    <p class="sub" data-e style="--d:.9s">Fibra de vidro, esmaltação em gel e cuidados de estética em Samambaia Norte. Capricho e segurança em cada atendimento.</p>
-    <div class="acoes" data-e style="--d:1.1s"><a class="btn claro" href="#servicos">Ver serviços</a></div>
+    <div class="studio">
+      <button type="button" class="produto" aria-label="Trocar cor do esmalte" aria-controls="tons" aria-expanded="false">
+        <img src="assets/frasco-vinho.webp" width="650" height="1100" fetchpriority="high" class="polish" alt="Esmalte Dionésia Guarino em tom vinho">
+      </button>
+      <div id="tons" class="tons" role="group" aria-label="Escolha a cor do frasco" hidden>
+        <button data-cor="vinho" aria-label="Vinho" aria-pressed="true"></button>
+        <button data-cor="rose" aria-label="Rosé" aria-pressed="false"></button>
+        <button data-cor="nude" aria-label="Nude" aria-pressed="false"></button>
+        <span aria-live="polite">Vinho</span>
+      </div>
     </div>
+    <div class="apresentacao">
+      <p class="cidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23S3 13 3 9a9 9 0 0 1 18 0c0 4-9 14-9 14ZM12 4a5 5 0 1 0 .01 10A5 5 0 0 0 12 4Z"/></svg>Samambaia - DF</p>
+      <h1 id="nome">DIONÉSIA<br>GUARINO</h1>
+      <p class="lema">Beleza em cada detalhe</p>
+      <p class="intro">Cuide das suas unhas e realce ainda mais<br> sua <strong>beleza</strong> com um <strong>atendimento personalizado.</strong></p>
+      <div class="acoes">
+        <a class="btn escuro solicitar" href="agendamento.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Agendar Horário</a>
+        <a class="btn claro" href="#servicos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>Conheça nossos serviços</a>
+      </div>
+    </div>
+    <a href="#sobre" class="descer" aria-label="Ir para Sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
   </div>
-  <div class="palco"><div class="fan" id="fan"></div></div>
 </section>
-
-<section id="sobre"><div class="wrap sobre">
-  <div class="foto" data-e><img src="assets/equipe/dg1.jpeg" alt="Dionésia Guarino" loading="lazy"></div>
-  <div>
-    <span class="rot" data-e>Nail designer e esteticista</span>
-    <h2 data-t>Cuidado, dedicação e *carinho* em cada detalhe</h2>
-    <p data-e>Sou a <b>Dionésia Guarino</b>. No meu espaço em Samambaia Norte, cada detalhe é pensado para uma experiência segura e relaxante. Especialista em fibra de vidro com acabamento ultrafino e natural, entrego unhas de alto padrão com durabilidade de até 30 dias.</p>
-    <ul class="lista" data-e><li>Materiais esterilizados em autoclave</li><li>Fibra de vidro com alta resistência e acabamento natural</li><li>Limpeza de pele e cuidados com as sobrancelhas</li></ul>
+<section id="sobre">
+  <div class="sobre">
+    <div class="foto"><img src="assets/equipe/dg1.jpeg" alt="Dionésia Guarino no estúdio"></div>
+    <div class="historia" data-e>
+      <span class="rot">Sobre nós</span>
+      <h2>Dionésia Guarino</h2>
+      <p>Com anos de experiência, ofereço um atendimento com muito carinho, qualidade e cuidado em cada detalhe.</p>
+      <p>Aqui, <strong>sua beleza é prioridade!</strong></p>
+      <p>Sou especialista em fibra de vidro com acabamento ultrafino e natural.</p>
+      <a href="#equipe">Conheça a equipe ↓</a>
+    </div>
+    <ul class="qualidades" data-e>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="18" rx="4"/><path d="M10 10V6q0-2 2-2h8q2 0 2 2v4M3 16l10 3m6 0 10-3m-16 1h6v5h-6z"/></svg>Qualidade<br>em cada detalhe</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C-9 12 8-3 16 8 24-3 41 12 16 28ZM16 8v20M4 15h24"/></svg>Atendimento<br>personalizado</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8q0 9 12 15 12-6 12-15V7ZM10 15l4 4 8-8"/></svg>Materiais<br>esterilizados</li>
+    </ul>
   </div>
-</div></section>
-
-
+</section>
 <section id="servicos" class="cardapio"><div class="wrap">
   <div class="cabeca">
     <div><span class="rot" data-e>O cardápio</span><h2 data-t>Tudo o que a casa *faz.*</h2></div>
     <p data-e>Escolha o serviço, o dia e quem vai te atender. Seu pedido passa pela aprovação do estúdio.</p>
   </div>
+  <div class="palco"><div class="fan" id="fan"></div></div>
   <div class="abas" role="tablist" aria-label="Cardápio"><button role="tab" id="t0" aria-selected="true" aria-controls="p0">Serviços<span id="n0"></span></button><button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Durações</button></div>
   <div class="pasta">
     <div role="tabpanel" id="p0" aria-labelledby="t0"><div class="grade" id="grade"></div></div>
@@ -354,7 +362,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
     <h2>Unha feita,<br>horário marcado.</h2>
     <div class="redes"><a href="https://www.instagram.com/dionesiaguarino/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a><a href="https://wa.me/5561993895357" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp.svg" alt=""></a></div>
   </div>
-  <div class="legal"><a href="minha-agenda.html">Minha Agenda</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
+  <div class="legal"><a href="#equipe">Equipe</a><a href="minha-agenda.html">Consultar pedido</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
   <div class="gigante" aria-hidden="true">dg<span>.</span></div>
 </div></footer>
 <a class="fab" href="https://wa.me/5561993895357?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><img src="assets/whatsapp.svg" alt=""></a>
@@ -385,11 +393,11 @@ function portrait(file){
 async function atualizar(){
 const c=await rpc('catalogo')
 const EQUIPE=c.profissionais.map(p=>({id:p.id,n:esc(p.nome),f:esc(p.especialidade),img:portrait(p.foto)}))
-const SERVICOS=c.servicos.map(s=>({id:s.id,n:esc(s.nome),d:esc(s.descricao),img:s.foto?photo(s.foto):"assets/studio-vinho.webp",p:s.duracao+" min",min:s.duracao,quem:EQUIPE.filter(p=>c.vinculos.some(v=>v.serv===s.id&&v.prof===p.id)).map(p=>p.n).join(', ')}))
+const SERVICOS=c.servicos.map(s=>({id:s.id,n:esc(s.nome),d:esc(s.descricao),img:s.foto?photo(s.foto):"assets/frasco-vinho.webp",p:s.duracao+" min",min:s.duracao,quem:EQUIPE.filter(p=>c.vinculos.some(v=>v.serv===s.id&&v.prof===p.id)).map(p=>p.n).join(', ')}))
 $("#fan").innerHTML = SERVICOS.filter(s=>!s.img.startsWith("assets/")).slice(0, 5).map((s, i) =>
-  `<a class="fc" href="#servicos" style="--i:${i};--x:calc(var(--cw)*${(i - 2) * .62});--y:${Math.abs(i - 2) * 14}px;--r:${(i - 2) * 8}deg"><img src="${s.img}" alt="${s.n}"><b>${s.n}</b></a>`).join("");
+  `<a class="fc" href="agendamento.html?s=${s.id}" style="--i:${i};--x:calc(var(--cw)*${(i - 2) * .62});--y:${Math.abs(i - 2) * 14}px;--r:${(i - 2) * 8}deg"><img src="${s.img}" alt="${s.n}"><b>${s.n}</b></a>`).join("");
 $("#grade").innerHTML = SERVICOS.map(s =>
-  `<article class="sv"><div class="im"><img src="${s.img}" alt="${s.n}" loading="lazy">${s.tag ? `<em>${s.tag}</em>` : ""}</div><div class="t"><h3>${s.n}</h3><strong>${s.p}</strong><p>${s.d}${s.quem ? ` Com ${s.quem}.` : ""}</p></div></article>`).join("");
+  `<article class="sv"><div class="im"><img src="${s.img}" alt="${s.n}" loading="lazy">${s.tag ? `<em>${s.tag}</em>` : ""}</div><div class="t"><h3>${s.n}</h3><strong>${s.p}</strong><p>${s.d}${s.quem ? ` Com ${s.quem}.` : ""}</p><a href="agendamento.html?s=${s.id}">Agendar horário →</a></div></article>`).join("");
 $("#n0").textContent = SERVICOS.length;
 $("#val").innerHTML = SERVICOS.map(s => `<li><span>${s.n}</span><i></i>${s.p ? `<b>${s.p}</b>` : "<small>Consulte</small>"}</li>`).join("");
 $("#eq").innerHTML = EQUIPE.map(p =>
@@ -415,18 +423,26 @@ const FAIXA = ["Agende seu horário","DG Nails","Dionésia Guarino"]
 const fx = FAIXA.map((t, i) => `<span>${t}</span>`).join("");
 $("#faixa2").innerHTML = fx + fx;
 
-      const shades = document.querySelectorAll(".tons button");
-      shades.forEach(
-        (button) =>
-          (button.onclick = () => {
-            shades.forEach((b) => b.setAttribute("aria-pressed", b === button));
-            $(".polish").src = "assets/studio-" + button.dataset.cor + ".webp";
-            $(".polish").alt =
-              "Frasco de esmalte Dionésia Guarino em tom " + button.ariaLabel;
-            $(".tons span").textContent = button.ariaLabel;
-          }),
-      );
+const product = $(".produto");
+function palette(open) {
+  $("#tons").hidden = !open;
+  product.setAttribute("aria-expanded", String(open));
+}
+product.onclick = () => palette($("#tons").hidden);
+document.addEventListener("click", e => { if (!e.target.closest(".studio")) palette(false); });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && !$("#tons").hidden){ palette(false); product.focus(); }
+});
+const shades = document.querySelectorAll(".tons button");
 const bottle = $(".polish");
+shades.forEach(button => {
+  button.onclick = () => {
+    shades.forEach(b => b.setAttribute("aria-pressed", b === button));
+    bottle.src = "assets/frasco-" + button.dataset.cor + ".webp";
+    bottle.alt = "Frasco de esmalte Dionésia Guarino em tom " + button.ariaLabel;
+    $(".tons span").textContent = button.ariaLabel;
+  };
+});
 new IntersectionObserver(([entry]) => {
   bottle.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
 }).observe(bottle);
@@ -452,8 +468,22 @@ document.querySelectorAll("[data-t],[data-e]").forEach(el => io.observe(el));
 
 /* topo: some descendo, volta subindo; menu no celular */
 const topo = $("#topo"); let y0 = 0;
+const links = [...document.querySelectorAll("#nav a[href^='#']")];
+const sections = links.map(a => document.querySelector(a.hash));
+let current = -1;
+function currentSection(){
+  const active = sections.reduce((index,section,i) => section.getBoundingClientRect().top <= innerHeight * .33 ? i : index, 0);
+  if (current === active) return;
+  current = active;
+  links.forEach((link,i) => {
+    if(i === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+currentSection();
 addEventListener("scroll", () => {
   const y = scrollY;
+  currentSection();
   topo.classList.toggle("sombra", y > 10);
   topo.classList.toggle("some", y > y0 && y > 160 && !$("#nav").classList.contains("aberto"));
   y0 = y;
