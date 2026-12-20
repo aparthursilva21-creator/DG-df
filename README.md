@@ -1,6 +1,6 @@
 # DG Nails · relatório de implementação
 
-Projeto exclusivo [DG-df](https://supabase.com/dashboard/project/fcmjwzlbeqlsxvravwxu), PostgreSQL 17, us-east-2. Três migrações aplicadas, com versões iguais às do histórico remoto. Não reaplicar. Publicação pela raiz da main no GitHub Pages. Backup em backup/pre-supabase. Conferir preços e reservas anteriores antes de abrir horários.
+Projeto exclusivo [DG-df](https://supabase.com/dashboard/project/fcmjwzlbeqlsxvravwxu), PostgreSQL 17, us-east-2. Quatro migrações aplicadas, com versões iguais às do histórico remoto. Não reaplicar. Publicação pela raiz da main no GitHub Pages. Backup em backup/pre-supabase. Conferir preços e reservas anteriores antes de abrir horários.
 
 ## Auditoria e origem
 
@@ -8,7 +8,7 @@ Antes das alterações, a página inicial do GitHub Pages coincidia com a main e
 
 Não foi possível verificar a produção Firebase, incluindo Auth, Functions, Firestore, Storage ou planilhas. Nenhum dado histórico foi importado ou apagado. Antes da troca, exportar em ambiente privado, validar origem, contagens, fuso, valores e reservas em aberto. Conciliar IDs de profissionais e serviços com a proprietária, normalizar telefones e validar duplicatas. Ensaiar em homologação com firebase_id, comparar totais, bloquear períodos já comprometidos e interromper novas entradas no fluxo antigo na virada. Não manter duas agendas aceitando pedidos em paralelo.
 
-A página inicial preserva identidade, fotos, avaliações e contatos. Catálogo, equipe, valores e links com pré-seleção vêm da API ao abrir ou retornar à página. As imagens continuam no repositório. A equipe pode informar arquivo ou URL HTTPS. Não há upload. Das duas listas, usei as descrições da home e os dez preços e vínculos da cópia de agendamento. Considerei Spa dos pés e Spa dos pés renovador o mesmo serviço. Os valores observados no caixa antigo, inclusive combos, não são tabela comercial confirmada. Permanecem na cópia de segurança. Categorias sem fonte ficam em branco. Todas as durações começam em 60 minutos. Não há expediente inicial.
+A página inicial preserva identidade, fotos, avaliações e contatos. Catálogo, equipe, valores e links com pré-seleção vêm da API ao abrir ou retornar à página. As imagens continuam no repositório. A equipe pode informar arquivo ou URL HTTPS. Não há upload. Das duas listas, usei as descrições da home e os dez preços e vínculos da cópia de agendamento. Considerei Spa dos pés e Spa dos pés renovador o mesmo serviço. Os valores observados no caixa antigo, inclusive combos, não são tabela comercial confirmada. Permanecem na cópia de segurança. Categorias sem fonte ficam em branco. Esses dados iniciais foram substituídos pela migration agenda. São 12 serviços oficiais ativos, cinco registros antigos inativados e sete novos sem atribuição inicial. Vincular no painel apenas às profissionais confirmadas. A modalidade de preço é preservada na reserva. Não há expediente inicial.
 
 ## Banco e autorização
 
@@ -23,8 +23,22 @@ A página inicial preserva identidade, fotos, avaliações e contatos. Catálogo
 ## Ativação pela proprietária
 
 1. O provedor Google está ativo e o acesso foi autorizado no banco para a proprietária. Abrir [o painel](https://aparthursilva21-creator.github.io/DG-df/caixa.html) e tocar em Entrar com Google. Selecionar a conta autorizada e concluir no mesmo navegador.
-2. A função acesso_painel vincula o UUID autenticado ao perfil somente se o e-mail confirmado em Auth e a identidade Google verificada corresponderem ao único e-mail autorizado no schema privado dg. A autorização é revalidada pela política RLS. Nenhum usuário foi criado pela implantação. Em uma instalação nova, o operador deve cadastrar o e-mail verificado em dg.autorizacao pelo SQL Editor privado. Nunca versionar esse valor.
-3. O primeiro acesso real precisa ser conferido pela proprietária. Se o Google apresentar restrição de aplicativo em teste, conferir a lista de usuários de teste no Google Cloud. Se o painel negar acesso, verificar o e-mail e o provedor do usuário em Authentication e a identidade verificada, sem promover contas manualmente.
+2. O primeiro login identifica a conta e recusa a entrada até o vínculo manual. No Dashboard privado, conferir o UUID em Authentication, o e-mail autorizado e a identidade Google. Somente após essa conferência, um operador executa no SQL Editor o comando abaixo com o UUID conferido. Exigir exatamente uma linha retornada. Se já houver perfil, interromper e revisar. Não alterar a lista privada para contornar uma recusa.
+
+```sql
+insert into public.profiles(id)
+select u.id from auth.users u
+join auth.identities i on i.user_id=u.id and i.provider='google'
+join dg.autorizacao a on a.email=lower(u.email)
+where u.id='<UUID CONFERIDO>'::uuid and u.deleted_at is null
+and u.email_confirmed_at is not null
+and lower(i.identity_data->>'email')=a.email
+and i.identity_data->>'email_verified'='true'
+and not exists(select from public.profiles)
+returning id;
+```
+
+3. Reabrir o painel com Google. A autorização exige UUID, provedor e identidade verificada em cada acesso protegido. A função acesso_painel é somente leitura.
 4. Para testar a interface estática, executar `python -m http.server 8091 --bind 127.0.0.1`. O retorno OAuth está configurado para o domínio publicado.
 5. Em api.js há somente URL e chave publicável. .env.example documenta os nomes, sem injeção automática no HTML. Nunca incluir segredo ou service_role. auth.js é o pacote local de @supabase/supabase-js 2.120.1, gerado com esbuild 0.28.2 usando entrada `export {createClient} from '@supabase/supabase-js'` e opções `--bundle --format=esm --minify`.
 
@@ -32,14 +46,14 @@ A página inicial preserva identidade, fotos, avaliações e contatos. Catálogo
 
 - Em Profissionais e Serviços abrir o cadastro, editar ou criar, salvar e reabrir para associar ou desvincular. Revisar grafia, valores, categorias e duração. Inativos saem das escolhas públicas. Alterar preço não altera reservas existentes.
 - Em Disponibilidade adicionar turnos por profissional e dia semanal. Usar dois turnos para almoço. Para uma data, substituir expediente, abrir extra, bloquear intervalo ou fechar o dia. Editar ou remover no próprio item. Bloqueios vencem extras. Conferir previamente reservas existentes, pois fechar o dia não cancela compromissos. Ajustar parâmetros em Regras de reserva.
-- A cliente escolhe serviço, profissional, data, hora e contato, revisa e envia. O pedido aguarda aprovação. Em Pendentes, usar o telefone para abrir WhatsApp, aprovar ou cancelar. Não há disparos automáticos. Atualizar o painel para buscar novos pedidos.
+- A cliente escolhe serviço, profissional, data, hora e contato, revisa e envia. O pedido aguarda aprovação. Em Pendentes, usar o telefone para abrir WhatsApp, aprovar ou recusar (registrado como cancelado). Não há disparos automáticos. Atualizar o painel para buscar novos pedidos.
 - Agenda mostra um dia ou sete dias a partir da data escolhida. Criar manualmente informando um horário aberto, editar, concluir ou cancelar. Reagendamentos respeitam as regras de antecedência. Histórico mostra mudanças. Clientes reúne reservas, notas e primeiro e último atendimento concluído.
 - Caixa → Registrar atendimento exige cliente, profissional, serviço, valor, pagamento e data/hora. Concluir na agenda não lança receita. Filtrar por datas inclusivas, consultar total, ticket médio e grupos por profissional, serviço ou pagamento. Exportar CSV com separador ponto e vírgula. Excluir exige confirmação e deixa auditoria.
 - O painel carrega páginas de 500 registros até completar cada coleção. Para grande histórico, implementar filtros no servidor e paginação visual antes da importação. O WhatsApp é informado pela cliente sem prova de posse. O limite por número não impede abuso com números distintos.
 
 ## Verificações e publicação
 
-Passaram em PostgreSQL 17.12 local as três migrações, inclusão e edição de catálogo, autorização simulada, RLS, dia vazio, turnos, bloqueio parcial, fechamento, substituição, conflito, aprovação, cancelamento e liberação, criação manual, edição, preço e duração históricos, conclusão, limite por número, cliente único, histórico e caixa. Duas conexões concorreram e só uma reservou. Chromium com adaptador local para PostgreSQL e sessão simulada passou em solicitação, aprovação, cancelamento, abas móveis, registro financeiro, filtro e CSV. O driver pg 8 avisou sobre consultas simultâneas na conexão do adaptador de teste.
+Passaram em PostgreSQL 17.12 local as quatro migrações, inclusão e edição de catálogo, autorização simulada, RLS, dia vazio, turnos, bloqueio parcial, fechamento, substituição, conflito, aprovação, cancelamento e liberação, criação manual, edição, preço e duração históricos, conclusão, limite por número, cliente único, histórico e caixa. Duas conexões concorreram e só uma reservou. Chromium com adaptador local para PostgreSQL e sessão simulada passou em solicitação, aprovação, cancelamento, abas móveis, registro financeiro, filtro e CSV. O driver pg 8 avisou sobre consultas simultâneas na conexão do adaptador de teste.
 
 No projeto real, catálogo e consulta de horários foram testados via navegador. Uma transação SQL com papel anon criou uma janela e um pedido, verificou a ocupação e foi revertida. Confirmados zero clientes, reservas, lançamentos e exceções depois. Grants e RLS foram consultados com anon e authenticated sem perfil. Site, pré-seleção, horários e tela de entrada passaram a 375 e 1366 px. O proxy de teste exigiu ignorar o certificado apenas no Chromium de teste. Login OAuth, sessão real da gestora, ações administrativas via PostgREST autenticado, e importação permanecem sem validação real.
 

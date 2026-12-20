@@ -41,6 +41,8 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
       do $$ begin assert not public.acesso_painel(); end $$;
       reset role;
       select set_config('test.uid',id::text,false) from auth.users where email='owner@example.invalid';
+      do $$ begin assert not public.acesso_painel(); end $$;
+      insert into profiles(id) select auth.uid();
       set role authenticated;
       do $$ begin assert public.acesso_painel(); assert public.acesso_painel(); end $$;
       reset role;
@@ -177,10 +179,14 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   const base = "http://127.0.0.1:8091/";
   await a.goto(base + "agendamento.html?s=" + s);
   await a.fill("#date", d);
+  assert.match(await a.innerText("#info"), /A partir de R.*180,00 · 120 min/);
   const click = async (name) =>
     a.getByRole("button", { name, exact: true }).first().click();
   await click("11:00");
   await a.fill("#client", "Cliente local");
+  await a.fill("#phone", "123");
+  await click("Enviar solicitação");
+  await a.waitForSelector("text=Confira seu nome");
   await a.fill("#phone", "61900000003");
   await click("Enviar solicitação");
   await a.getByText("Solicitação enviada!", { exact: false }).waitFor();
@@ -188,7 +194,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await click("Pendentes");
   await click("Aprovar");
   await a.waitForSelector("text=Atualizado.");
-  await click("Pendentes");
+  await click("Resumo");
   await click("Cancelar");
   await a.waitForSelector("text=Atualizado.");
   for (const t of [

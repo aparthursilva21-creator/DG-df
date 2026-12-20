@@ -5,7 +5,7 @@ set local role authenticated;
 do $$
 declare
  p uuid; s uuid; d date:=(now() at time zone 'America/Sao_Paulo')::date+3;
- a uuid; h timestamp:=d+time '09:00'; t text:='61900000000'; b uuid;
+ m int; a uuid; h timestamp:=d+time '09:00'; t text:='61900000000'; b uuid;
 begin
  insert into profissionais(nome,especialidade) values('Teste local','Teste') returning id into p;
  insert into servicos(nome,preco) values('Teste local',12) returning id into s;
@@ -13,6 +13,12 @@ begin
  insert into profissionais_servicos values(p,s);
  assert not exists(select from horarios(p,s,d));
  insert into horarios_profissionais(prof,dia,inicio,fim) values(p,extract(dow from d),'09:00','17:00');
+ foreach m in array array[30,40,60,80,90,120] loop
+  update servicos set duracao=m where id=s;
+  assert (select count(*) from horarios(p,s,d))=(480-m)/30+1;
+  assert not exists(select from horarios(p,s,d) slot where slot::time + m*interval '1 minute'>time '17:00');
+ end loop;
+ update servicos set duracao=60 where id=s;
  assert (select count(*) from horarios(p,s,d))=15;
  insert into bloqueios_agenda(prof,data,tipo,inicio,fim) values(p,d,'bloqueio','10:00','11:00') returning id into b;
  assert (select count(*) from horarios(p,s,d))=12;
@@ -28,6 +34,12 @@ begin
  perform reservar(p,s,h+interval '30 minutes','Teste',t);
  raise exception 'Conflito aceito';
  exception when raise_exception then if sqlerrm<>'Horário indisponível' then raise; end if;end;
+ insert into bloqueios_agenda(prof,data,tipo,inicio,fim) values(p,d,'bloqueio','09:50','10:10') returning id into b;
+ begin
+  perform situacao(a,'confirmado');
+  raise exception 'Aprovado com bloqueio';
+ exception when raise_exception then if sqlerrm not like 'Horário indisponível%' then raise; end if;end;
+ delete from bloqueios_agenda where id=b;
  perform situacao(a,'confirmado');
  perform situacao(a,'cancelado');
  assert (select count(*) from horarios(p,s,d))=15;

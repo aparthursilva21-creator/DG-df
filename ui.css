@@ -209,3 +209,10 @@ mark,
     padding: 0;
   }
 }
+:focus-visible { outline: 3px solid #8b395a; outline-offset: 3px; }
+button, summary, input, select { min-height: 44px; }
+#times button { min-width: 78px; font-variant-numeric: tabular-nums; }
+#review { background:#fcf1f5; padding:16px; border-radius:14px; line-height:1.6; }
+#info, label { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:600px){input,select,textarea{font-size:16px} .row>*{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,box-shadow .18s}button:active{transform:translateY(1px)}}

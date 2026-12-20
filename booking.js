@@ -1,4 +1,4 @@
-import { rpc, money, photo, br } from "./api.js";
+import { rpc, price, photo, br } from "./api.js";
 const $ = (id) => document.getElementById(id);
 const form = document.querySelector("form"),
   service = $("service"),
@@ -6,14 +6,13 @@ const form = document.querySelector("form"),
   date = $("date"),
   times = $("times"),
   msg = $("msg");
-let h,
+let schedule, h,
   seq = 0;
 async function start() {
   const c = await rpc("catalogo"),
     q = new URLSearchParams(location.search);
-  const list = c.servicos.filter((s) =>
-    c.vinculos.some((v) => v.serv === s.id),
-  );
+  const list = c.servicos;
+  schedule = c.expediente;
   if (!list.length) {
     msg.textContent = "Nenhum serviço disponível.";
     return;
@@ -29,7 +28,7 @@ async function start() {
     const s = list.find((x) => x.id === service.value);
     $("pic").src = photo(s.foto).replaceAll("&amp;", "&");
     $("info").textContent =
-      money(s.preco) + " · " + s.duracao + " min — " + (s.descricao || "");
+      price(s) + " · " + s.duracao + " min" + (s.descricao ? " — " + s.descricao : "");
     prof.replaceChildren();
     for (const p of c.profissionais)
       if (c.vinculos.some((v) => v.prof === p.id && v.serv === s.id))
@@ -46,6 +45,13 @@ async function slots() {
   const id = ++seq;
   $("contact").hidden = true;
   h = null;
+  prof.disabled = !prof.value;
+  date.disabled = !prof.value || (schedule && !schedule.includes(prof.value));
+  if (date.disabled) {
+    date.value = "";
+    times.textContent = "A agenda ainda não possui horários disponíveis para este serviço.";
+    return;
+  }
   times.textContent = "";
   if (!date.value || !date.checkValidity()) return;
   times.textContent = "Buscando horários…";
@@ -64,7 +70,9 @@ async function slots() {
       b.type = "button";
       b.className = "light";
       b.textContent = t;
+      b.setAttribute("aria-pressed", "false");
       b.onclick = () => {
+        for (const el of times.children) el.setAttribute("aria-pressed", String(el === b));
         for (const el of times.children) el.className = "light";
         b.className = "";
         h = date.value + "T" + t;
@@ -84,7 +92,12 @@ async function slots() {
 }
 form.onsubmit = async (e) => {
   e.preventDefault();
-  if (!h) return;
+  if (!h || form.inert || !h.startsWith(date.value + "T")) return;
+  if ($("client").value.trim().length < 2 || !/^(55)?[1-9]\d[2-9]\d{7,8}$/.test($("phone").value.replace(/\D/g, ""))) {
+    msg.textContent = "Confira seu nome e o WhatsApp com DDD.";
+    msg.scrollIntoView();
+    return;
+  }
   const args = {
     p: prof.value,
     s: service.value,

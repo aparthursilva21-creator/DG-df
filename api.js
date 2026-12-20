@@ -42,3 +42,5 @@ export const photo = (x) =>
   /^(https:\/\/|[\w -]+\.(png|jpe?g|webp)$)/i.test(x) ? esc(x) : "logo.png";
 export const br = (x) =>
   x.slice(0, 10).split("-").reverse().join("/") + " " + x.slice(11, 16);
+export const price = (item) =>
+  (item.a_partir ? "A partir de " : "") + money(item.preco);

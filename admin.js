@@ -1,4 +1,4 @@
-import { loginClient, api, rpc, money, esc, br } from "./api.js";
+import { loginClient, api, rpc, price, money, esc, br } from "./api.js";
 const $ = (x) => document.querySelector(x),
   view = $("#view"),
   msg = $("#msg"),
@@ -161,9 +161,10 @@ function card(a) {
     " · " +
     a.duracao +
     " min · " +
-    money(a.preco) +
+    price(a) +
     '</p><div class="row"><a rel="noreferrer" target="_blank" href="https://wa.me/55' +
-    encodeURIComponent(tel(a)) +
+    encodeURIComponent(tel(a)) + "?text=" +
+    encodeURIComponent(`Olá, ${a.nome}! Aqui é do DG Nails. Podemos conversar sobre ${a.servico} em ${br(a.inicio)}?`) +
     '">' +
     esc(tel(a)) +
     " ↗</a>" +
@@ -173,7 +174,7 @@ function card(a) {
           a.status === "aguardando" ? "confirmado" : "concluido",
           a.id,
           "",
-        ) + button("Cancelar", "cancelado", a.id)
+        ) + button(a.status === "aguardando" ? "Recusar" : "Cancelar", "cancelado", a.id)
       : "") +
     "</div>" +
     (open ? details("Editar reserva", booking(a)) : "") +
@@ -213,7 +214,7 @@ function overview() {
       ? "<p><mark>Abra horários em Disponibilidade para receber pedidos.</mark></p>"
       : "") +
     '<div class="grid">' +
-    metric("Agenda de hoje", list.length) +
+    metric("Confirmados hoje", list.filter(a => a.status === "confirmado").length) +
     metric(
       "Pendentes · total",
       A.filter((a) => a.status === "aguardando").length,
@@ -239,6 +240,7 @@ function overview() {
     )
   );
 }
+let statusFilter = "";
 function agenda() {
   return (
     '<div class="row">' +
@@ -249,6 +251,7 @@ function agenda() {
     button("Próximo", "next") +
     button(week ? "Ver dia" : "Ver 7 dias", "week") +
     "</div>" +
+    select("filtro", "Mostrar", [["todos","Todos"],["aguardando","Pendentes"],["confirmado","Confirmados"],["cancelado","Cancelados"],["concluido","Concluídos"]], statusFilter || "todos") +
     details("Novo agendamento", booking()) +
     Array.from({ length: week ? 7 : 1 }, (_, i) => {
       const d = plus(day, i),
@@ -290,7 +293,7 @@ function agenda() {
             );
           })
           .join("") +
-        cards(A.filter((a) => a.inicio.startsWith(d)))
+        cards(A.filter(a => a.inicio.startsWith(d) && (!statusFilter || statusFilter === a.status)))
       );
     }).join("")
   );
@@ -389,6 +392,7 @@ function catalog(service) {
               "number",
               "required min=0 step=.01",
             ) +
+            select("a_partir", "Tipo de preço", [[false,"Fixo"],[true,"A partir de"]], x.a_partir ?? false) +
             field(
               "duracao",
               "Duração (min)",
@@ -425,7 +429,7 @@ function catalog(service) {
             " · " +
             (x.ativo ? "Ativo" : "Inativo") +
             (service
-              ? " · " + money(x.preco) + " · " + x.duracao + " min"
+              ? " · " + price(x) + " · " + x.duracao + " min"
               : ""),
           editor(x) +
             "<h3>" +
@@ -669,7 +673,7 @@ async function load() {
   if (!(await rpc("acesso_painel"))) {
     view.replaceChildren();
     nav.replaceChildren();
-    throw Error("Conta sem acesso administrativo.");
+    throw Error("Conta sem acesso administrativo. No primeiro acesso, aguarde a vinculação manual da proprietária.");
   }
   [P, S, V, A, C, H, B, F, R, L] = await Promise.all(tables.map(read));
   A.sort((a, b) => a.inicio.localeCompare(b.inicio));
@@ -693,6 +697,7 @@ async function run(fn) {
   }
 }
 view.onchange = (e) => {
+  if (e.target.name === "filtro") { statusFilter = e.target.value === "todos" ? "" : e.target.value; draw(); }
   if (e.target.name === "s") syncProviders(e.target.form);
   if (e.target.id === "day" && e.target.value) {
     day = e.target.value;
