@@ -25,15 +25,26 @@ with sync_playwright() as p:
    assert not a.is_visible('#nav')
   assert 'DIONÉSIA GUARINO' in a.inner_text('.logo')
   assert a.evaluate('''[...document.links].every(link => !link.hash || document.getElementById(link.hash.slice(1)))''')
-  assert a.eval_on_selector('.galeria','e=>e.children.length')>0
-  assert a.evaluate('''[...document.querySelectorAll(".galeria a")].every(link =>
+  assert a.eval_on_selector('#fan','e=>e.children.length')>0
+  assert a.evaluate('''[...document.querySelectorAll("#fan a")].every(link =>
     [...document.querySelectorAll(".sv a")].some(item=>item.href===link.href))''')
   a.emulate_media(reduced_motion="reduce")
   assert a.eval_on_selector('.polish','e=>getComputedStyle(e).animationName')=='none'
+  assert a.locator('.solicitar[href="agendamento.html"]').count()==2
+  a.click('.produto')
   for shade in ['rose','nude','vinho']:
    a.click('[data-cor="'+shade+'"]')
    a.eval_on_selector('.polish','e=>e.decode()')
-   assert a.locator('.polish').get_attribute('src')=='assets/studio-'+shade+'.webp'
+   assert a.locator('.polish').get_attribute('src')=='assets/frasco-'+shade+'.webp'
+  a.keyboard.press('Escape')
+  assert not a.is_visible('#tons')
+  a.locator('.hero .solicitar').click()
+  a.wait_for_selector('#service')
+  assert a.url.endswith('/agendamento.html')
+  assert not a.locator('#chave').count()
+  assert a.inner_text('#step')=='Etapa 1 de 5'
+  a.goto(url,wait_until='domcontentloaded')
+  a.wait_for_selector('.sv',state='attached')
   a.click('#t1')
   assert a.locator('#val li').count()==12
   a.keyboard.press('ArrowLeft')
