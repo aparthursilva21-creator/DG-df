@@ -5,27 +5,25 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Cormorant;
-  src: url(assets/fonts/cormorant-garamond-latin-500-normal.woff2)
-    format("woff2");
+  font-family: Instrument;
+  src: url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: Cormorant;
-  src: url(assets/fonts/cormorant-garamond-latin-500-italic.woff2)
-    format("woff2");
-  font-style: italic;
+  font-family: Instrument;
+  src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");
   font-weight: 500;
+  font-style: italic;
   font-display: swap;
 }
 :root {
-  --wine: #7b293c;
+  --wine: #782336;
   --rose: #f4e5de;
-  --paper: #fcf9f4;
-  --ink: #382625;
+  --paper: #fcf8f2;
+  --ink: #372421;
   --line: #dfcfc6;
-  --display: Cormorant, Georgia, serif;
+  --display: Instrument, Georgia, serif;
   background: var(--paper);
   color: var(--ink);
   font:
@@ -44,8 +42,8 @@ body {
 }
 .logo,
 .booking .logo {
-  font: 500 clamp(23px, 2vw, 32px)/1.06 var(--display);
-  letter-spacing: 0.015em;
+  font: 500 clamp(25px, 2.25vw, 36px)/1.06 var(--display);
+  letter-spacing: 0.045em;
   text-decoration: none;
   color: var(--ink);
   white-space: nowrap;
@@ -62,7 +60,7 @@ body {
 }
 footer {
   padding: 54px 0 74px;
-  background: #f1e6de;
+  background: #f2e3d9;
 }
 .rod,
 .mini,
@@ -160,7 +158,7 @@ a.fab {
 .booking form,
 .booking article {
   background: #fffdfa;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: clamp(16px, 4vw, 36px);
 }
 .booking footer {
@@ -272,4 +270,39 @@ a.fab {
     position: absolute;
     bottom: 18px;
   }
+}
+
+.booking button:not(#days button) {
+  border-radius: 6px;
+}
+.booking main > small {
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--wine);
+}
+.booking form,
+.booking article {
+  border: 0;
+  border-top: 2px solid var(--wine);
+  box-shadow: 0 14px 52px #5425310c;
+}
+.booking progress {
+  height: 4px;
+}
+.booking h1 {
+  margin-bottom: 0.3em;
+}
+.booking h2 {
+  font-size: 32px;
+}
+.booking article h2 {
+  margin-top: 1em;
+}
+.rod h2,
+.booking .rod h2 {
+  letter-spacing: 0.05em;
+}
+.legal {
+  gap: 12px 30px;
 }

@@ -41,7 +41,7 @@
     </script>
     <link
       rel="preload"
-      href="assets/fonts/cormorant-garamond-latin-500-normal.woff2"
+      href="assets/fonts/instrument-serif-latin-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -60,7 +60,20 @@
           ><a href="#cartela">Cores</a><a href="#equipe">Equipe</a
           ><a href="#avaliacoes">Avaliações</a><a href="#local">Localização</a>
         </nav>
-        <a class="btn escuro" href="agendamento.html">Agendar</a>
+        <a class="btn escuro" href="agendamento.html"
+          ><svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M7 2v6M17 2v6M3 11h18" /></svg
+          >Agendar</a
+        >
         <button
           class="menu"
           id="menu"
@@ -75,12 +88,12 @@
 
     <main>
       <section class="hero">
-        <div class="wrap capa">
+        <div class="capa">
           <div class="studio">
             <img
-              src="assets/vinho.webp"
-              width="840"
-              height="1200"
+              src="assets/studio-vinho.webp"
+              width="990"
+              height="920"
               fetchpriority="high"
               class="polish"
               alt="Frasco de esmalte Dionésia Guarino em tom vinho"
@@ -119,10 +132,10 @@
                 <circle cx="12" cy="10" r="2.7" /></svg
               >Samambaia Norte · Brasília, DF</span
             >
-            <h1>Unhas impecáveis.<br /><em>Beleza natural.</em></h1>
+            <h1>Suas unhas,<br /><em>seu estilo.</em></h1>
             <p>
-              Fibra de vidro, esmaltação em gel e cuidados de estética com
-              Dionésia Guarino e sua equipe.
+              Manicure, fibra de vidro e estética com Dionésia Guarino e sua
+              equipe.
             </p>
             <div class="acoes">
               <a class="btn escuro" href="agendamento.html"
@@ -143,7 +156,13 @@
           </div>
         </div>
       </section>
-      <div class="galeria" id="fan" aria-label="Trabalhos do estúdio"></div>
+      <div class="portfolio wrap">
+        <div class="titulo">
+          <h2>Unhas <em>em foco</em></h2>
+          <a class="mais" href="#servicos">Todos os serviços ↓</a>
+        </div>
+        <div class="galeria" id="fan" aria-label="Trabalhos do estúdio"></div>
+      </div>
       <section id="sobre">
         <div class="wrap sobre">
           <div class="foto" data-e>
@@ -155,7 +174,7 @@
           </div>
           <div>
             <span class="rot" data-e>Nail designer e esteticista</span>
-            <h2 data-t>Sou *Dionésia* *Guarino.*</h2>
+            <h2 data-t>Dionésia *Guarino*</h2>
             <p data-e>
               No meu espaço em Samambaia Norte, cada detalhe é pensado para uma
               experiência segura e relaxante. Especialista em fibra de vidro com
@@ -175,8 +194,8 @@
         <div class="wrap">
           <div class="cabeca">
             <div>
-              <span class="rot" data-e>Serviços</span>
-              <h2 data-t>Escolha seu *cuidado.*</h2>
+              <span class="rot" data-e>Atendimento com hora marcada</span>
+              <h2 data-t>Serviços *do estúdio*</h2>
             </div>
             <p data-e>
               Escolha o serviço, o dia e quem vai te atender. Seu pedido passa
@@ -210,7 +229,7 @@
       <section id="cartela" class="cartela">
         <div class="wrap">
           <span class="rot" data-e>Inspirações</span>
-          <h2 data-t>Qual é a sua *cor?*</h2>
+          <h2 data-t>A cor da *vez*</h2>
         </div>
         <div class="wrap linha" id="l1"></div>
         <p class="dica" aria-live="polite">
@@ -224,7 +243,7 @@
       <section id="equipe">
         <div class="wrap">
           <span class="rot" data-e>Equipe</span>
-          <h2 data-t>Quem cuida de *você.*</h2>
+          <h2 data-t>Quem cuida de *você*</h2>
           <div class="eq" id="eq"></div>
         </div>
       </section>
@@ -232,7 +251,7 @@
       <section id="avaliacoes">
         <div class="wrap">
           <span class="rot">Avaliações</span>
-          <h2 data-t>Palavras de *clientes.*</h2>
+          <h2 data-t>No olhar das *clientes*</h2>
           <div id="trilho" aria-live="polite"></div>
           <div class="controles">
             <button aria-label="Avaliação anterior">←</button><span></span
@@ -265,7 +284,7 @@
       <section id="local">
         <div class="wrap">
           <span class="rot" data-e>Onde estamos</span>
-          <h2 data-t>Venha nos *visitar.*</h2>
+          <h2 data-t>Visite o *estúdio*</h2>
           <div class="loc">
             <div class="info">
               <div data-e>
@@ -284,7 +303,7 @@
               </div>
               <div data-e>
                 <h3>Contato</h3>
-                <p>(61) 99389-5357</p>
+                <p><a href="tel:+5561993895357">(61) 99389-5357</a></p>
               </div>
               <a
                 class="btn escuro"
@@ -423,7 +442,7 @@
           .slice(0, 4)
           .map(
             (s) =>
-              `<a href="${AGENDAR}?s=${s.id}"><img src="${s.img}" alt="${s.n}"><span aria-hidden="true">${s.n} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg></span></a>`,
+              `<a href="${AGENDAR}?s=${s.id}"><img loading="lazy" src="${s.img}" alt="${s.n}"><span aria-hidden="true">${s.n} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg></span></a>`,
           )
           .join("");
         $("#grade").innerHTML = SERVICOS.map(
@@ -443,6 +462,7 @@
             `<div class="pessoa"><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" style="${p.top ? "" : "object-position:center"}"></div><h3>${p.n}</h3><p>${p.f}</p>${c.vinculos.some((v) => v.prof === p.id) ? `<a href="${AGENDAR}?p=${p.id}">Agendar com ${p.n}</a>` : ""}</div>`,
         ).join("");
 
+        observeActions();
         if (!SERVICOS.length)
           $("#grade").textContent = "Nenhum serviço disponível.";
       }
@@ -493,7 +513,7 @@
         (button) =>
           (button.onclick = () => {
             shades.forEach((b) => b.setAttribute("aria-pressed", b === button));
-            $(".polish").src = "assets/" + button.dataset.cor + ".webp";
+            $(".polish").src = "assets/studio-" + button.dataset.cor + ".webp";
             $(".polish").alt =
               "Frasco de esmalte Dionésia Guarino em tom " + button.ariaLabel;
             $(".tons span").textContent = button.ariaLabel;
@@ -526,13 +546,23 @@
       function observeActions() {
         actionsObserver?.disconnect();
         const inset = Math.max(0, innerHeight - 74);
+        const side = Math.max(0, innerWidth - 74);
+        const touching = new Set();
         actionsObserver = new IntersectionObserver(
-          ([entry]) => {
-            $(".fab").classList.toggle("perto-da-acao", entry.isIntersecting);
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) touching.add(entry.target);
+              else touching.delete(entry.target);
+            }
+            $(".fab").classList.toggle("perto-da-acao", touching.size > 0);
           },
-          { rootMargin: `-${inset}px 0px 0px 0px` },
+          { rootMargin: `-${inset}px 0px 0px -${side}px` },
         );
-        actionsObserver.observe($(".acoes"));
+        document
+          .querySelectorAll(
+            ".acoes,.titulo,.tons,.legal,.mini,.abas,.linha,.pessoa a,.controles,.mapa summary",
+          )
+          .forEach((element) => actionsObserver.observe(element));
       }
       observeActions();
       window.addEventListener("resize", observeActions);

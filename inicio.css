@@ -107,7 +107,7 @@ a.btn {
   font-weight: 550;
   color: white;
   background: var(--wine);
-  border-radius: 50px;
+  border-radius: 6px;
   transition: 0.25s;
 }
 .barra a.btn {
@@ -133,74 +133,62 @@ a.mais,
   color: var(--wine);
   font-weight: 550;
 }
-/* Luz lateral de estúdio */
+
 .hero {
+  background: linear-gradient(115deg, #ecd2c2, #fbf3ea 80%);
   overflow: hidden;
-  position: relative;
-  background:
-    radial-gradient(ellipse at 34% 30%, #fff7ef 0, transparent 43%),
-    linear-gradient(104deg, #d2aca0, #edd2c5 31%, #f9eee4 60%, #fcf7ef);
-}
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: -10%;
-  filter: blur(18px);
-  background: linear-gradient(
-    126deg,
-    transparent 12%,
-    #a56f5d36 12% 18%,
-    #fff5e88a 18% 28%,
-    transparent 28% 31%,
-    #fffbf33d 31% 41%,
-    transparent 41%
-  );
-  pointer-events: none;
 }
 .capa {
-  position: relative;
   display: grid;
-  grid-template-columns: 48% 52%;
-  align-items: center;
-  min-height: clamp(555px, 46vw, 755px);
+  grid-template-columns: 50% 50%;
+  width: 100%;
+  max-width: 1900px;
+  margin-inline: auto;
+  min-height: clamp(540px, 44vw, 805px);
 }
 .studio {
   position: relative;
-  align-self: stretch;
-  display: grid;
-  justify-items: center;
-  margin-right: 10%;
+  overflow: hidden;
+  isolation: isolate;
 }
 .polish {
   position: absolute;
-  height: 80%;
-  width: auto;
-  top: 5%;
-  transform: rotate(-13deg);
-  filter: drop-shadow(19px 25px 15px #4e17172b);
-  animation: float 8s ease-in-out infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: camera 4.8s ease-out both;
 }
-@keyframes float {
-  50% {
-    transform: translateY(-7px) rotate(-11deg);
+@keyframes camera {
+  to {
+    transform: scale(1.02);
   }
-}
-.studio:before {
-  content: "";
-  position: absolute;
-  bottom: 15%;
-  width: 57%;
-  left: 36%;
-  height: 4%;
-  background: #6a31287a;
-  filter: blur(14px);
-  border-radius: 50%;
-  transform: rotate(-5deg);
 }
 .tons {
   position: absolute;
-  bottom: 4%;
-  gap: 1px;
+  bottom: 5%;
+  left: 6%;
+  padding: 4px 6px;
+  background: #fffaf0ed;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px #512a2412;
+}
+.tons button:before {
+  box-shadow: inset 0 2px 4px #ffffff4f;
+}
+.texto {
+  align-self: center;
+  padding: 64px 8% 64px 12%;
+}
+.barra a.btn {
+  border: 1px solid var(--wine);
+  color: var(--wine);
+  background: transparent;
+  gap: 10px;
+}
+.barra a.btn:hover {
+  background: var(--wine);
+  color: white;
 }
 .tons button {
   width: 42px;
@@ -259,9 +247,9 @@ a.mais,
   animation: appear 0.85s ease-out;
 }
 .home h1 {
-  font-size: clamp(50px, 5.55vw, 86px);
-  line-height: 1;
-  letter-spacing: -0.05em;
+  font-size: clamp(68px, 7vw, 110px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 .texto p {
   max-width: 430px;
@@ -271,11 +259,24 @@ a.mais,
 .acoes {
   gap: 32px;
 }
+
+.portfolio {
+  padding-top: 54px;
+}
+.titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.portfolio .titulo h2 {
+  font-size: clamp(36px, 3.35vw, 56px);
+}
 .galeria {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding: 6px 0;
+  gap: 2vw;
 }
 .galeria a,
 .foto {
@@ -289,16 +290,33 @@ a.mais,
   object-fit: cover;
   transition: transform 0.7s;
 }
+
 .galeria a {
-  aspect-ratio: 1.28;
+  display: block;
+  align-self: start;
+}
+.galeria a img {
+  height: auto;
+  aspect-ratio: 0.91;
+  object-fit: cover;
 }
 .galeria span {
-  position: absolute;
-  inset: auto 0 0;
-  background: linear-gradient(transparent, #260909bf);
-  color: white;
-  padding: 42px 7% 6%;
-  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.32;
+}
+.galeria span svg {
+  flex: none;
+  color: var(--wine);
+}
+.galeria a:hover span {
+  color: var(--wine);
+  border-color: currentColor;
 }
 .galeria a:hover img,
 .foto:hover img {
@@ -326,7 +344,8 @@ main section:not(.hero) {
 }
 .sobre .foto {
   aspect-ratio: 1;
-  border-radius: 50% 50% 0 0;
+  border-radius: 3px;
+  box-shadow: -22px 22px #ead2c6;
 }
 .sobre p {
   margin: 24px 0;
@@ -354,7 +373,7 @@ main section:not(.hero) {
 }
 .cardapio,
 #avaliacoes {
-  background: #f6ede6;
+  background: #f6ebe2;
 }
 .cabeca {
   grid-template-columns: 1.4fr 1fr;
@@ -540,12 +559,6 @@ blockquote {
     gap: 13px;
     font-size: 14px;
   }
-  .capa {
-    grid-template-columns: 46% 54%;
-  }
-  .studio {
-    margin-right: 4%;
-  }
   .texto p {
     max-width: 365px;
   }
@@ -587,16 +600,6 @@ blockquote {
   #nav a {
     border-top: 1px solid var(--line);
   }
-  .capa {
-    min-height: 510px;
-  }
-  .polish {
-    height: 73%;
-    top: 10%;
-  }
-  .tons {
-    bottom: 5%;
-  }
   .sobre,
   .loc {
     gap: 4%;
@@ -608,12 +611,6 @@ blockquote {
   }
   .acoes {
     gap: 20px;
-  }
-  .galeria a {
-    aspect-ratio: 0.85;
-  }
-  .galeria span {
-    font-size: 14px;
   }
   .eq {
     align-items: start;
@@ -633,14 +630,6 @@ blockquote {
     min-height: 40px;
     padding: 0 13px;
   }
-  .hero {
-    background:
-      radial-gradient(ellipse at 60% 12%, #fff5ec, transparent 48%),
-      linear-gradient(158deg, #d9b1a4, #f9ede3 50%, #fcf7ef);
-  }
-  .hero:before {
-    bottom: 45%;
-  }
   .capa,
   .sobre,
   .loc,
@@ -649,24 +638,64 @@ blockquote {
     grid-template-columns: 1fr;
     gap: 0;
   }
+
   .studio {
-    height: clamp(278px, 81vw, 370px);
-    margin: 0;
+    height: max(248px, 80vw);
   }
   .polish {
-    top: 1%;
-    height: 84%;
+    object-position: center 44%;
+    animation-name: cameraMobile;
+  }
+  @keyframes cameraMobile {
+    to {
+      transform: scale(1.015);
+    }
   }
   .tons {
-    bottom: 0;
+    left: auto;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: column;
+    padding: 3px;
   }
-  .studio:before {
-    bottom: 17%;
-    width: 38%;
+  .tons span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .tons button {
+    height: 40px;
+    width: 40px;
+  }
+  .tons button:before {
+    width: 21px;
+    height: 21px;
   }
   .texto {
+    padding: 30px 5% 36px;
     text-align: center;
-    padding: 21px 0 42px;
+  }
+  .home .texto h1 {
+    font-size: clamp(50px, 12.8vw, 70px);
+  }
+  .texto br {
+    display: none;
+  }
+  .texto em:before {
+    content: " ";
+  }
+  .barra a.btn svg {
+    display: none;
+  }
+  .portfolio {
+    padding-top: 36px;
+  }
+  .titulo {
+    margin-bottom: 20px;
+  }
+  .titulo .mais {
+    font-size: 13px;
+    max-width: 100px;
+    line-height: 1.25;
   }
   .pin,
   .acoes {
@@ -697,17 +726,14 @@ blockquote {
     gap: 10px;
     min-height: 48px;
   }
+
   .galeria {
     grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    padding: 3px 0;
-  }
-  .galeria a {
-    aspect-ratio: 0.97;
+    gap: 22px 14px;
   }
   .galeria span {
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 14px;
+    padding: 12px 0;
   }
   main section:not(.hero) {
     padding: 56px 0;
@@ -844,4 +870,160 @@ blockquote {
   min-height: 270px;
   height: 270px;
   display: block;
+}
+
+.sobre .foto {
+  aspect-ratio: 1;
+}
+.home .rod h2 {
+  font-size: clamp(29px, 3.8vw, 62px);
+  letter-spacing: 0.04em;
+}
+.home .cartela {
+  background: #742536;
+  color: #fffbf7;
+}
+.cartela .rot,
+.home .cartela em,
+.home .cartela p {
+  color: #f7dccd;
+}
+.unha[aria-pressed="true"],
+.unha:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.pessoa .foto {
+  border-radius: 48% 48% 4px 4px;
+}
+.pessoa h3 {
+  font-size: 35px;
+}
+#avaliacoes {
+  border-block: 1px solid var(--line);
+}
+#avaliacoes blockquote {
+  font-size: clamp(25px, 2.55vw, 39px);
+  text-wrap: balance;
+}
+.controles {
+  margin-top: 26px;
+}
+.sv a:hover {
+  background: #fff9f766;
+}
+.sv a {
+  transition: background 0.25s;
+}
+.sv img {
+  border-radius: 48% 48% 3px 3px;
+}
+.home .chama {
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.home .chama em {
+  color: var(--wine);
+}
+.home .chama a.btn {
+  background: var(--wine);
+  color: white;
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .texto {
+    padding-inline: 7%;
+  }
+  .texto p {
+    font-size: 16px;
+  }
+  .acoes a.btn {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+  .acoes {
+    font-size: 14px;
+    gap: 14px;
+  }
+  .galeria span {
+    font-size: 14px;
+  }
+  .capa {
+    min-height: 500px;
+  }
+}
+@media (max-width: 740px) {
+  .sobre .foto {
+    box-shadow: -10px 10px #ead2c6;
+  }
+  .barra .logo {
+    letter-spacing: 0.035em;
+  }
+  .home .texto p {
+    max-width: 400px;
+  }
+  .eq {
+    gap: 28px;
+  }
+  .pessoa {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 0 20px;
+    text-align: left;
+    align-items: center;
+  }
+  .pessoa .foto {
+    grid-row: 1/4;
+    width: 100%;
+    max-width: 145px;
+  }
+  .pessoa h3 {
+    margin: 0;
+  }
+  .pessoa a {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 375px) {
+  .texto {
+    padding: 18px 4% 26px;
+  }
+  .home .texto h1 {
+    font-size: 44px;
+  }
+  .home .texto p {
+    margin: 12px auto 17px;
+    font-size: 15px;
+  }
+  .pin {
+    margin-bottom: 8px;
+  }
+  .studio {
+    height: max(244px, 76vw);
+  }
+  .polish {
+    object-position: center 51%;
+  }
+}
+@media (min-width: 376px) and (max-width: 740px) {
+  .polish {
+    object-position: center 52%;
+  }
+}
+@media (min-width: 741px) and (max-width: 1200px) {
+  .home .fab.perto-da-acao {
+    visibility: hidden;
+  }
+}
+.texto p {
+  text-wrap: balance;
+}
+@media (min-width: 971px) {
+  .studio:hover .polish {
+    filter: brightness(1.025);
+  }
+  .polish {
+    transition: filter 0.55s;
+  }
 }
