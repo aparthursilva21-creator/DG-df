@@ -229,7 +229,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="marca.css">
-<link rel="stylesheet" href="inicio.css">
+<link rel="stylesheet" href="inicio.css?v=capa-919b862">
 </head>
 <body id="inicio">
 <header id="topo">
@@ -271,7 +271,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
     </div>
     <div class="apresentacao">
       <p class="cidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23S3 13 3 9a9 9 0 0 1 18 0c0 4-9 14-9 14ZM12 4a5 5 0 1 0 .01 10A5 5 0 0 0 12 4Z"/></svg>Samambaia - DF</p>
-      <h1 id="nome">DIONÉSIA<br>GUARINO</h1>
+      <h1 id="nome"><span>DIONÉSIA</span> <span>GUARINO</span></h1>
       <p class="lema">Beleza em cada detalhe</p>
       <p class="intro">Cuide das suas unhas e realce ainda mais<br> sua <strong>beleza</strong> com um <strong>atendimento personalizado.</strong></p>
       <div class="acoes">
@@ -444,7 +444,7 @@ shades.forEach(button => {
   };
 });
 new IntersectionObserver(([entry]) => {
-  bottle.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
+  $(".studio").classList.toggle("pausa", !entry.isIntersecting);
 }).observe(bottle);
 
 /* abas da pasta (setas do teclado também) */
