@@ -1,3 +1,5 @@
+[Guia de lançamento, Minha Agenda, Google e domínio](LANCAMENTO.md)
+
 > **Versão atual** — Consulte [Operação e ativação](OPERACAO.md) para o ADM DG separado, agenda, catálogo sem preços e mensagens. As notas abaixo documentam a versão anterior.
 
 # DG Nails · relatório de implementação

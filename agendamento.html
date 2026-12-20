@@ -1,9 +1,19 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solicitar horário · Dionésia Guarino</title>
+<link rel="canonical" href="https://aparthursilva21-creator.github.io/DG-df/agendamento.html"><meta name="description" content="Solicite um horário no DG Nails em Samambaia Norte. Escolha o serviço, a profissional e a data e aguarde a confirmação do estúdio.">
 <link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="marca.css"><body class="booking">
-<header><a class="logo" href="./">DIONÉSIA GUARINO</a><a href="./">Voltar ao site</a></header><main><small>ATENDIMENTO COM HORA MARCADA</small>
+<header><a class="logo" href="./">DIONÉSIA GUARINO</a><a href="minha-agenda.html">Minha Agenda</a></header><main><a href="./">Voltar ao site</a><br><small>ATENDIMENTO COM HORA MARCADA</small>
 <h1>Solicite seu horário</h1>
 <p>Horários de Brasília · Confirmação pelo estúdio · Pedido pendente por até 2 horas</p>
 <div id="msg" role="status">Carregando serviços…</div>
+<article hidden tabindex="-1" id="receipt">
+<small>DG NAILS · PENDENTE</small>
+<h2>Recebemos sua solicitação! Seu horário ainda está aguardando confirmação.</h2>
+<p id="details"></p><p id="limit"></p>
+<p>Copie e guarde o link privado antes de sair. Ele dá acesso apenas a este pedido. Não compartilhe.</p>
+<button type="button" id="copy">Copiar link privado</button>
+<input hidden readonly id="private" aria-label="Seu link privado">
+<p role="status" id="copied"></p><a id="follow" rel="noreferrer">Abrir Minha Agenda</a>
+</article>
 <form hidden novalidate>
 <small id="step"></small><progress max="5" aria-label="Progresso"></progress>
 <section><h2>Escolha seu serviço</h2>

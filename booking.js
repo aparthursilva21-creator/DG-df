@@ -81,8 +81,21 @@ form.onsubmit=async e=>{
  if(step<4)return show(step+1);
  form.inert=true;msg.textContent="Enviando…";
  try{
-  const expiry=await rpc("solicitar",{p:prof.value,s:service.value,h:hour,n,w,avisos:$("notify").checked});
-  form.hidden=true;msg.textContent="Seu pedido de agendamento foi enviado e aguarda confirmação do estúdio. "+br(hour)+(expiry?" · Pedido válido até "+br(expiry):"");
+  const receipt=await rpc("pedir_horario",{p:prof.value,s:service.value,h:hour,n,w,avisos:$("notify").checked});
+  form.hidden=true;
+  $("receipt").hidden=false;
+  $("details").textContent=[service.selectedOptions[0].text,prof.selectedOptions[0].text,br(hour)].join(" · ");
+  $("limit").textContent="Solicitação pendente até "+br(receipt.prazo)+" (Brasília).";
+  const link=new URL("minha-agenda.html",location.href);
+  link.hash=receipt.chave;
+  $("follow").href=link.href;
+  $("copy").onclick=async()=>{
+    try{await navigator.clipboard.writeText(link.href);$("copied").textContent="Link copiado. Guarde-o em local seguro."}
+    catch{$("private").hidden=false;$("private").value=link.href;$("private").select()}
+  };
+  msg.textContent="";
+  $("receipt").focus();
+  return;
  }catch(e){
   form.inert=false;if(e.message.includes("indisponível"))show(2);msg.textContent=e.message;
  }

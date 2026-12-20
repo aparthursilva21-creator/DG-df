@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://fcmjwzlbeqlsxvravwxu.supabase.co wss://fcmjwzlbeqlsxvravwxu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Minha Agenda · DG Nails</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="marca.css" />
+  </head>
+  <body class="booking">
+    <header>
+      <a class="logo" href="./">DIONÉSIA GUARINO</a
+      ><a href="agendamento.html">Agendar</a>
+    </header>
+    <main>
+      <small>DG NAILS · HORÁRIO DE BRASÍLIA</small>
+      <h1>Minha Agenda</h1>
+      <div id="aviso" role="status"></div>
+      <div id="acoes" hidden class="row">
+        <button id="atualizar">Atualizar</button
+        ><button id="sair" class="light">Sair</button>
+      </div>
+      <div id="reservas"></div>
+      <article>
+        <h2>Consultar com link privado</h2>
+        <p>
+          Cole o link que você recebeu ao agendar. Cada link abre um
+          atendimento. Você pode adicionar outros nesta tela.
+        </p>
+        <form id="acesso" autocomplete="off">
+          <label
+            >Link privado<input
+              type="password"
+              id="chave"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="500"
+          /></label>
+          <button>Abrir atendimento</button>
+        </form>
+        <p>
+          Guarde cada link em local seguro. Quem tiver o link poderá consultar o
+          pedido até 90 dias após o atendimento. Ao sair ou recarregar, você
+          precisará dele novamente.
+        </p>
+        <p>
+          Perdeu o acesso?
+          <a href="https://wa.me/5561993895357" rel="noreferrer" target="_blank"
+            >Fale com Dionésia</a
+          >
+          para verificar sua identidade.
+        </p>
+      </article>
+      <a href="privacidade.html">Política de Privacidade</a>
+    </main>
+    <script type="module" src="minha-agenda.js"></script>
+  </body>
+</html>

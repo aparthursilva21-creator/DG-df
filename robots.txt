@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /DG-df/
+Sitemap: https://aparthursilva21-creator.github.io/DG-df/sitemap.xml

@@ -563,7 +563,7 @@ blockquote {
     max-width: 365px;
   }
 }
-@media (max-width: 970px) {
+@media (max-width: 1120px) {
   .barra {
     height: 74px;
     gap: 18px;
@@ -930,7 +930,7 @@ blockquote {
   background: var(--wine);
   color: white;
 }
-@media (min-width: 741px) and (max-width: 970px) {
+@media (min-width: 741px) and (max-width: 1120px) {
   .texto {
     padding-inline: 7%;
   }
@@ -1025,5 +1025,12 @@ blockquote {
   }
   .polish {
     transition: filter 0.55s;
+  }
+}
+
+@media (min-width: 1121px) and (max-width: 1300px) {
+  #nav {
+    gap: 14px;
+    font-size: 14px;
   }
 }
