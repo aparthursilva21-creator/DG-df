@@ -23,6 +23,17 @@ with sync_playwright() as p:
    assert a.is_visible('#nav')
    a.keyboard.press('Escape')
    assert not a.is_visible('#nav')
+  assert 'DIONÉSIA GUARINO' in a.inner_text('.logo')
+  a.emulate_media(reduced_motion="reduce")
+  assert a.eval_on_selector('.polish','e=>getComputedStyle(e).animationName')=='none'
+  for shade in ['rose','nude','vinho']:
+   a.click('[data-cor="'+shade+'"]')
+   a.eval_on_selector('.polish','e=>e.decode()')
+   assert a.locator('.polish').get_attribute('src')=='assets/'+shade+'.webp'
+  a.click('#t1')
+  assert a.locator('#val li').count()==12
+  a.keyboard.press('ArrowLeft')
+  assert a.is_visible('#grade')
   check()
   a.locator('.sv a').first.click()
   a.wait_for_selector('#service')

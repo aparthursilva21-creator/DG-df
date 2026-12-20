@@ -17,7 +17,7 @@ function show(n){
 }
 function choose(){
   const item=catalog.servicos.find(x=>x.id===service.value);
-  $("pic").src=item.foto?photo(item.foto).replaceAll("&amp;","&"):"assets/cereja.webp";
+  $("pic").src=item.foto?photo(item.foto).replaceAll("&amp;","&"):"assets/vinho.webp";
   $("info").textContent=item.duracao+" min"+(item.descricao?" · "+item.descricao:"");
   go.disabled=!prof.value||!catalog.expediente.includes(prof.value);
   prof.disabled=!prof.value;
