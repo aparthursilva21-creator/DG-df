@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter+Tight:wght@400;500;600&display=swap');
+.logo,.booking header .logo{font:500 clamp(20px,2vw,28px)/1.1 Fraunces,Georgia,serif;letter-spacing:.02em;color:#24191b;text-decoration:none}
+.logo small{display:block;font:500 10px/1.6 "Inter Tight",sans-serif;letter-spacing:.22em}
+.palco .fan{transform:translateX(-8%) scale(.88)}
+.polish{position:absolute;height:105%;right:-3%;bottom:3%;pointer-events:none;filter:drop-shadow(0 18px 12px #50222126);animation:floatBottle 6s ease-in-out infinite}
+@keyframes floatBottle{50%{transform:translateY(-9px) rotate(2deg)}}
+.sv img[src="assets/cereja.webp"]{object-fit:contain;padding:12%;background:linear-gradient(140deg,#f6e2d8,#eee4db)}
+.legal,.redes{display:flex;gap:18px;flex-wrap:wrap}.legal{padding:24px 0;font-size:15px}.legal a:hover{text-decoration:underline}
+.redes img{width:23px;height:23px}.redes a:hover img,.fab img{filter:brightness(0) invert(1)}
+a.fab{background:#167a50;display:grid;place-items:center;position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;width:56px;height:56px;padding:0;border-radius:50%;box-shadow:0 6px 22px #27423240;transition:transform .22s;z-index:20}
+.fab img{width:30px;height:30px}.fab:hover{transform:translateY(-3px)}
+.booking{--wine:#342026;background:#f6f3ee;color:#23191b;font:16px/1.55 "Inter Tight",sans-serif}
+.booking h1,.booking h2{font:500 clamp(29px,4vw,46px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.booking h2{font-size:24px}.booking a{color:inherit}
+.booking main{max-width:730px;margin:4vh auto 10vh;min-height:55vh}
+.booking form,.booking article{background:#fffdf9;border-radius:24px;padding:clamp(16px,4vw,36px)}
+.booking footer{background:#ece6dd;padding:36px 6% 84px}.booking .rod,.booking .mini,.spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.booking button{border-radius:28px;transition:background .2s}.booking button:disabled{opacity:.45;cursor:default}
+.booking progress{width:100%;height:7px;accent-color:#ac423a}
+.booking section{animation:appear .24s ease-out;border:0}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:18px 0}
+#days button{padding:0;min-width:0;background:#f5d9cf;color:#552e28}
+#days button:disabled{color:#796e69;background:#f0ece8}
+#days button[aria-pressed=true],#times button[aria-pressed=true]{background:#842f33;color:white}
+#notify{width:20px;min-height:20px;vertical-align:middle}#msg{scroll-margin:20px}
+@media(max-width:960px){.polish{height:77%;right:-6%}.palco .fan{transform:translateX(-7%) scale(.78)}.barra .logo{font-size:19px}}
+@media(max-width:560px){.polish{height:62%;right:-9%;bottom:19%}.palco .fan{transform:translate(-9%,-9%) scale(.66)}.booking header{font-size:14px}.booking .logo{max-width:62%}#days{gap:2px}#days button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*,.polish,.booking section{animation:none!important;transition:none!important}}
+@media(max-width:560px){
+ .hero{padding-top:104px}.hero p.sub{font-size:16px;margin-top:14px}
+ .hero .acoes{gap:7px;margin-top:20px}.hero .btn{font-size:11px;padding:13px 12px}
+ .palco{margin-top:0}.palco .fan{transform:translate(-12%,-10%) scale(.63)}
+ .polish{right:-4%;bottom:24%}
+ #empty{padding-right:38px}
+}
+@media(min-width:821px) and (max-width:1020px){#nav{gap:10px;font-size:14px}.barra .btn{padding:12px;font-size:12px}}

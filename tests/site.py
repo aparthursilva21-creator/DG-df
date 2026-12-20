@@ -16,7 +16,8 @@ with sync_playwright() as p:
   a.wait_for_selector('.sv',state='attached')
   assert a.locator('.pessoa').count()>0
   assert a.locator('.sv').count()==12
-  assert 'A partir de R' in a.inner_text('#grade')
+  assert 'R$' not in a.inner_text('body')
+  a.screenshot(path='/tmp/home'+str(w)+'.png')
   if w==375:
    a.click('#menu')
    assert a.is_visible('#nav')
@@ -27,11 +28,18 @@ with sync_playwright() as p:
   a.wait_for_selector('#service')
   assert a.locator('#service').input_value() in a.url
   check()
-  if a.is_disabled('#date'):
-   assert 'ainda não possui' in a.inner_text('#times')
-  else:
-   a.fill('#date',a.get_attribute('#date','max'))
-   a.wait_for_function("document.querySelector('#times').textContent.startsWith('Sem horários') || document.querySelector('#times button')")
-  a.goto(url+'caixa.html')
+  assert 'R$' not in a.inner_text('body')
+  if a.is_disabled('#go'):assert 'ainda não possui' in a.inner_text('#empty')
+  a.screenshot(path='/tmp/book'+str(w)+'.png')
+  for page in ['termos','politica','privacidade']:
+   a.goto(url+page+'.html',wait_until='domcontentloaded')
+   assert a.locator('article h1').count()==1
+   check()
+  a.goto(os.getenv('ADM_URL','http://127.0.0.1:8092/'))
   a.wait_for_selector('#login')
   check()
+  with a.expect_request('**/auth/v1/authorize?*') as req:
+   a.click('#login')
+  from urllib.parse import urlparse,parse_qs
+  assert parse_qs(urlparse(req.value.url).query)['redirect_to']==[os.getenv('ADM_URL','http://127.0.0.1:8092/')]
+  a.close()

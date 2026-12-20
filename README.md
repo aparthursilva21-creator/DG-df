@@ -1,3 +1,5 @@
+> **Versão atual** — Consulte [Operação e ativação](OPERACAO.md) para o ADM DG separado, agenda, catálogo sem preços e mensagens. As notas abaixo documentam a versão anterior.
+
 # DG Nails · relatório de implementação
 
 Projeto exclusivo [DG-df](https://supabase.com/dashboard/project/fcmjwzlbeqlsxvravwxu), PostgreSQL 17, us-east-2. Quatro migrações aplicadas, com versões iguais às do histórico remoto. Não reaplicar. Publicação pela raiz da main no GitHub Pages. Backup em backup/pre-supabase. Conferir preços e reservas anteriores antes de abrir horários.

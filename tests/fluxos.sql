@@ -7,6 +7,7 @@ declare
  p uuid; s uuid; d date:=(now() at time zone 'America/Sao_Paulo')::date+3;
  m int; a uuid; h timestamp:=d+time '09:00'; t text:='61900000000'; b uuid;
 begin
+ while dg.especial(d) loop d=d+1;end loop; h=d+time '09:00';
  insert into profissionais(nome,especialidade) values('Teste local','Teste') returning id into p;
  insert into servicos(nome,preco) values('Teste local',12) returning id into s;
  update profissionais set nome='Teste local 2' where id=p;

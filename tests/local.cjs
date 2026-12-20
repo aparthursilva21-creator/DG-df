@@ -23,7 +23,7 @@ async function test() {
   );
   {
     await c.query(`
-create schema extensions;create role anon;create role authenticated; create schema auth;
+create schema extensions;create role service_role;create role anon;create role authenticated; create schema auth;
 create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,deleted_at timestamptz);
 create table auth.identities(user_id uuid,provider text,identity_data jsonb);
 create function auth.uid() returns uuid language sql as $$select nullif(current_setting('test.uid',true),'')::uuid$$;
@@ -48,7 +48,9 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
       reset role;
     `);
   }
+  await c.query("grant execute on function dg.especial,dg.pascoa to authenticated");
   await c.query(fs.readFileSync("tests/fluxos.sql", "utf8"));
+  await c.query(fs.readFileSync("tests/ecossistema.sql","utf8"));
   console.log("SQL OK");
   const p = "10000000-0000-4000-8000-000000000001",
     s = "20000000-0000-4000-8000-000000000001";
@@ -106,6 +108,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   a.on("pageerror", (e) => console.error(e.message));
   a.on("dialog", (x) => x.accept());
   const tables = [
+    "mensagens",
     "profiles",
     "profissionais",
     "servicos",
@@ -120,6 +123,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   ];
   await a.exposeFunction("localDb", async (path, data, method) => {
     const table = path.split("?")[0];
+    if(table==="rpc/dias_especiais")return (await c.query("select dias_especiais()::text d")).rows.map(x=>x.d);
     if(table==="rpc/acesso_painel") return (await c.query("select acesso_painel() ok")).rows[0].ok;
     if (table === "rpc/situacao") {
       await c.query("select situacao($1,$2,$3)", [
@@ -135,6 +139,8 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
       ).rows.map((x) => x.h);
     if (table === "rpc/catalogo")
       return (await c.query("select catalogo() c")).rows[0].c;
+    if(table==="rpc/dias_livres")return (await c.query("select dias_livres($1,$2,$3)::text d",[data.p,data.s,data.mes])).rows.map(x=>x.d);
+    if(table==="rpc/solicitar")return (await c.query("select solicitar($1,$2,$3,$4,$5,$6)::text v",[data.p,data.s,data.h,data.n,data.w,data.avisos])).rows[0].v;
     if (table === "rpc/reservar") {
       await c.query("select reservar($1,$2,$3,$4,$5)", [
         data.p,
@@ -169,7 +175,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
     r.fulfill({
       contentType: "text/javascript",
       body: fs
-        .readFileSync("api.js", "utf8")
+        .readFileSync("../admdg/api.js", "utf8")
         .replace(
           /export async function loginClient[^]*?export const rpc/,
           'export const loginClient=async()=>({auth:{getSession:async()=>({data:{session:true}}),onAuthStateChange(){}}}); export const api=(path,data,method=data?"POST":"GET")=>window.localDb(path,data,method); export const rpc',
@@ -178,26 +184,40 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   );
   const base = "http://127.0.0.1:8091/";
   await a.goto(base + "agendamento.html?s=" + s);
-  await a.fill("#date", d);
-  assert.match(await a.innerText("#info"), /A partir de R.*180,00 · 120 min/);
+  await a.waitForSelector("#service");
+  assert.match(await a.innerText("#info"), /120 min/);
   const click = async (name) =>
     a.getByRole("button", { name, exact: true }).first().click();
+  assert(!/R\$/.test(await a.innerText("body")));
+  await click("Continuar");
+  await a.waitForSelector("#days button");
+  if(!(await a.locator("#days button:enabled").count()))await a.click("#next");
+  await a.locator("#days button:enabled").first().click();
   await click("11:00");
   await a.fill("#client", "Cliente local");
   await a.fill("#phone", "123");
-  await click("Enviar solicitação");
+  await click("Continuar");
   await a.waitForSelector("text=Confira seu nome");
   await a.fill("#phone", "61900000003");
+  await a.check("#notify");
+  await click("Continuar");
+  await click("Voltar");
+  assert.equal(await a.inputValue("#client"),"Cliente local");
+  await click("Continuar");
   await click("Enviar solicitação");
-  await a.getByText("Solicitação enviada!", { exact: false }).waitFor();
-  await a.goto(base + "caixa.html");
+  await a.getByText("Seu pedido de agendamento foi enviado", { exact: false }).waitFor();
+  await a.goto("http://127.0.0.1:8092/");
   await click("Pendentes");
-  await click("Aprovar");
+  await a.locator("article").filter({hasText:"Cliente local"}).getByRole("button",{name:"Aprovar"}).first().click();
   await a.waitForSelector("text=Atualizado.");
+  assert.equal((await c.query("select * from mensagens where estado='pendente'")).rowCount,3);
   await click("Resumo");
-  await click("Cancelar");
+  await a.locator("article").filter({hasText:"Cliente local"}).getByRole("button",{name:"Cancelar"}).first().click();
   await a.waitForSelector("text=Atualizado.");
+  assert.equal((await c.query("select * from mensagens where estado='cancelada'")).rowCount,3);
+  await click("Agenda");await click("Ver mês");await a.waitForSelector(".month");
   for (const t of [
+    "Relatórios",
     "Resumo",
     "Agenda",
     "Clientes",
