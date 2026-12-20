@@ -57,6 +57,8 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await c.query(fs.readFileSync("tests/gestao.sql", "utf8"));
   await c.query(fs.readFileSync("tests/links.sql", "utf8"));
   console.log("SQL OK");
+  // A instalação local começa sem prazo configurado. Reproduzir os 120 minutos do estúdio.
+  await c.query("update configuracoes set validade_min=120");
   const p = "10000000-0000-4000-8000-000000000001",
     s = "20000000-0000-4000-8000-000000000001";
   const d = (
@@ -316,6 +318,13 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await click("Enviar solicitação");
   await a.waitForSelector("#receipt");
   assert(await a.isVisible("#follow"));
+  assert(
+    (
+      await c.query(
+        "select abs(extract(epoch from (expira-criado))-7200)<2 as correto from agendamentos where nome='Cliente local'",
+      )
+    ).rows[0].correto,
+  );
   await shot("comprovante");
   const privateLink = await a.getAttribute("#follow", "href");
   await a.click("#follow");
