@@ -73,9 +73,9 @@ nav a[aria-current]{background:var(--vinho);color:white}
 .tons [data-cor=nude]:before{background:#d39b81}
 .tons [aria-pressed=true]:before{outline:1px solid;outline-offset:3px}
 .apresentacao{position:relative;width:min(38em,95%);padding-top:2em}
-.cidade,.lema,.historia .rot{display:flex;align-items:center;font-weight:500;line-height:1.4;gap:1.4em}
+.cidade,.lema{display:flex;align-items:center;font-weight:500;line-height:1.4;gap:1.4em}
 .cidade{font-size:max(14px,.94em);width:71%;gap:.65em}
-.cidade:after,.lema:after,.historia .rot:after,.descer:before,.descer:after{content:"";height:1px;background:#a75d5080;flex:1}
+.cidade:after,.lema:after,.descer:before,.descer:after{content:"";height:1px;background:#a75d5080;flex:1}
 .cidade:after{margin-left:.8em}
 .hero h1{font:500 6.62em/.795 var(--serif);letter-spacing:-.055em;margin:.19em 0 .16em -.035em;max-width:none}
 .lema{text-transform:uppercase;letter-spacing:.4em;font-size:1.25em;white-space:nowrap;gap:.85em}
@@ -85,35 +85,12 @@ nav a[aria-current]{background:var(--vinho);color:white}
 .hero .btn.claro{background:#fff7ef21}
 .descer{position:absolute;bottom:1%;display:flex;align-items:center;gap:1.3em;width:19.6%;left:40.2%;min-height:40px}
 .descer svg{width:1.6em;height:2.4em;border:1px solid;border-radius:2em;padding:.2em}
-#sobre{padding:0;background:linear-gradient(120deg,#e1b6a3,#fff4ec 57%,#f2cfbf);border-top:1px solid #fff8}
-.sobre{grid-template-columns:38.5% 32% 18%;gap:3.5%;max-width:2000px;margin:auto;font-size:var(--base);align-items:start}
-.sobre .foto{border-radius:0;aspect-ratio:auto;align-self:stretch;position:relative}
-.sobre .foto img{position:absolute;object-position:50% 13%;filter:sepia(.14)}
-.historia{padding-block:2.5em}
-.historia .rot{font:600 .88em DM,sans-serif;letter-spacing:.18em;width:21em}
-.historia h2{font:500 3.1em/1 var(--serif);letter-spacing:-.05em;color:var(--vinho);margin-top:.24em}
-.historia p{font-size:1.05em;line-height:1.45;margin-top:1em;color:var(--tinta);max-width:28em}
-.historia a{display:inline-block;margin-top:1em;color:var(--vinho);font-weight:600}
-.qualidades{margin:2.1em 0;list-style:none;padding:.4em 2em;border:1px solid #ae655247;border-radius:2.3em;background:#f8dfd16b;color:var(--vinho)}
-.qualidades li{display:flex;align-items:center;gap:1.5em;padding:1.45em .6em;font-size:1em;line-height:1.4;font-weight:600}
-.qualidades li+li{border-top:1px solid #a75d5099}
-.qualidades svg{width:2.5em;height:2.5em}
 .fab{visibility:hidden}
 .sombra ~ .fab{visibility:visible}
-.sv img[src="assets/frasco-vinho.webp"]{object-fit:contain;padding:8%}
-.palco{margin:0 auto 70px}
-.palco .fan{height:calc(var(--cw)*1.34 + 42px)}
-@media(prefers-reduced-motion:reduce){
-  .faixa-av,.cartela{overflow-x:auto}
-  .trilho .rv:nth-child(n+5),.linha button:nth-child(n+15){display:none}
-}
 @media(max-width:1200px){
-  .sobre{font-size:max(11px,1vw)}
   .barra{width:94%}
 
   .barra .btn,.hero .btn{font-size:14px;padding-inline:1.1em}
-  .qualidades li,.historia p{font-size:1.25em}
-  .qualidades{padding-inline:1em}
 }
 @media(max-width:1080px){
   .barra .logo{font-size:24px}
@@ -132,10 +109,6 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .cidade{font-size:14px;width:70%}
   .descer{font-size:13px;bottom:1%}
   .studio{width:84%;left:0;height:clamp(300px,38vw,400px)}
-  .sobre{grid-template-columns:33% 36% 22%}
-  .qualidades li,.historia p,.historia a{font-size:15px}
-  .historia .rot{font-size:1.3em}
-  .qualidades li{gap:.6em}
 }
 @media(max-width:760px), (max-width:1080px) and (orientation:portrait){
   :root{--topo:clamp(56px,8svh,68px)}.barra{width:91%}
@@ -163,15 +136,6 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .hero .btn{font-size:clamp(13px,3.25vw,15px);padding:.9em .7em;gap:.35em;min-height:46px}
 }
 @media(max-width:760px){
-  .sobre{grid-template-columns:1fr;gap:0;font-size:16px}
-  .sobre .foto{aspect-ratio:1.5}
-  .historia{padding:1.8em 6%}
-  .historia h2{font-size:clamp(34px,9.5vw,48px)}
-  .historia .rot{font-size:.8em;width:85%}
-  .historia p,.historia a,.qualidades li{font-size:1em}
-  .qualidades{margin:0 6% 2em;padding-inline:2em}
-  .qualidades li{gap:1.5em;padding:1em}
-  .palco .fan{transform:scale(.8)}
   .abas button{padding-inline:15px}
 }
 @media(max-width:385px){
@@ -179,7 +143,6 @@ nav a[aria-current]{background:var(--vinho);color:white}
   .hero .btn{width:88%;font-size:14px}
   .hero h1{font-size:5.1em}
   .intro br{display:none}
-  .palco .fan{transform:scale(.68)}
 }
 
 @media(max-width:760px) and (max-height:740px){
