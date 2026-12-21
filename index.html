@@ -205,7 +205,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 </style>
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="inicio.css?v=ensaio1">
-<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="editorial.css?v=unhas2">
 </head>
 <body id="inicio">
 <header id="topo">
@@ -290,6 +290,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 
 <section id="cartela" class="cartela"><div class="wrap"><span class="rot" data-e>Cartela</span><h2 data-t>Sua cor *está* *aqui.*</h2></div>
 <div class="linha" id="l1"></div>
+<div class="linha volta" id="l2"></div>
 <p class="dica">Passe o mouse (ou toque) em uma unha para ver o nome da cor.</p></section>
 
 <section class="cuidado"><div class="wrap">
@@ -396,14 +397,39 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden) carregar(
 const cards = AVALIACOES.map(r => `<div class="rv"><s>★★★★★</s><p>${r.t}</p><b>${r.a} · Google</b></div>`).join("");
 $("#trilho").innerHTML = cards;
 const unhas = a => a.map((c, i) => `<button class="unha" style="--c:${c.c};--o:${Math.round(Math.sin(i * .8) * 14)}" data-n="${c.n}" aria-label="${c.n}"></button>`).join("");
-$("#l1").innerHTML = unhas(CORES);
+const cartela = $("#cartela");
+for (const [linha, cores] of [[$("#l1"), CORES], [$("#l2"), [...CORES].reverse()]]) {
+  const faixa = document.createElement("div");
+  faixa.className = "amostras";
+  faixa.innerHTML = unhas(cores);
+  linha.append(faixa);
+  // Uma repetição para o ciclo e outras para preencher telas largas.
+  function preencher() {
+    const largura = faixa.offsetWidth;
+    if (!largura) return;
+    linha.style.setProperty("--ciclo", largura+"px");
+    const total = Math.ceil(linha.clientWidth / largura) + 2;
+    while (linha.childElementCount > total) linha.lastElementChild.remove();
+    while (linha.childElementCount < total) {
+      const copia = faixa.cloneNode(true);
+      copia.setAttribute("aria-hidden", "true");
+      copia.querySelectorAll("button").forEach(b => b.tabIndex = -1);
+      linha.append(copia);
+    }
+  }
+  preencher();
+  new ResizeObserver(preencher).observe(linha);
+}
+new IntersectionObserver(([entry])=>{
+  cartela.classList.toggle("visivel",entry.isIntersecting);
+}).observe(cartela);
 document.addEventListener("click", e => {
   const u = e.target.closest(".unha");
   document.querySelectorAll(".unha.on").forEach(x => x !== u && x.classList.remove("on"));
   if (u) u.classList.toggle("on");
 });
 for(const [id,tracks,label] of [
-  ["cartela",["l1"],"cores"],["avaliacoes",["trilho"],"avaliações"]
+  ["cartela",["l1","l2"],"cores"],["avaliacoes",["trilho"],"avaliações"]
 ]){
   const controls = document.createElement("div");
   controls.className = "setas";
@@ -417,12 +443,22 @@ for(const [id,tracks,label] of [
         const el = document.getElementById(track);
         const end = el.scrollWidth-el.clientWidth;
         if (end <= 0) continue;
-        const step = el.children[1]?.offsetLeft-el.firstElementChild.offsetLeft || el.clientWidth;
+        const items = el.classList.contains("linha") ? el.firstElementChild.children : el.children;
+        const step = items[1]?.offsetLeft-items[0].offsetLeft || el.clientWidth;
         const next = el.scrollLeft + dir*step*Math.max(1,Math.floor(el.clientWidth/step));
         el.scrollTo({left:dir===1 && el.scrollLeft>=end-2 ? 0 : dir===-1 && el.scrollLeft<2 ? end : next});
       }
     };
     controls.append(b);
+    if(id==="cartela" && dir===-1){
+      const pausa = document.createElement("button");
+      pausa.className = "pausar";
+      pausa.textContent = "Pausar";
+      pausa.onclick = () => {
+        pausa.textContent = cartela.classList.toggle("pausada") ? "Retomar" : "Pausar";
+      };
+      controls.append(pausa);
+    }
   }
   $("#"+id+" .wrap").append(controls);
 }

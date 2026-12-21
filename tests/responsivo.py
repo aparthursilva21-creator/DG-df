@@ -87,6 +87,23 @@ with sync_playwright() as api:
         page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
         page.wait_for_selector('.studio.pausa',state='attached')
         page.emulate_media(reduced_motion='reduce')
+        page.emulate_media(reduced_motion='no-preference')
+        page.evaluate("scrollTo({top:document.querySelector('#cartela').offsetTop,behavior:'instant'})")
+        page.mouse.move(0,0)
+        page.wait_for_selector('.cartela.visivel')
+        def offsets():
+            return page.evaluate("""[...document.querySelectorAll('.linha')].map(
+                el=>el.firstElementChild.getBoundingClientRect().left)""")
+        page.wait_for_timeout(250)
+        x1,x2=offsets()
+        page.wait_for_timeout(500)
+        y1,y2=offsets()
+        assert y1<x1 and y2>x2
+        page.locator('.pausar').click()
+        page.wait_for_timeout(100)
+        paused=offsets()
+        page.wait_for_timeout(300)
+        assert offsets()==paused
         # Verifica o progresso real da animação e sua reversão, não só a regra CSS.
         for w,h in [(1440,900),(390,844)]:
             page.set_viewport_size(dict(width=w,height=h))
