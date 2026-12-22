@@ -1,11 +1,14 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solicitar horário · Dionésia Guarino</title>
-<link rel="canonical" href="https://aparthursilva21-creator.github.io/DG-df/agendamento.html"><meta name="description" content="Solicite um horário no DG Nails em Samambaia Norte. Escolha o serviço, a profissional e a data e aguarde a confirmação do estúdio.">
-<style>@media (prefers-reduced-motion:no-preference){@view-transition {navigation:auto}}</style>
-<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="marca.css"><body class="booking">
+<link rel="canonical" href="https://dionesiaguarino.com.br/agendamento.html"><meta name="description" content="Solicite um horário no DG Nails em Samambaia Norte. Escolha o serviço, a profissional e a data e aguarde a confirmação do estúdio.">
+<meta property="og:title" content="Solicitar horário · Dionésia Guarino"><meta property="og:description" content="Solicite um horário no DG Nails em Samambaia Norte. Escolha o serviço, a profissional e a data e aguarde a confirmação do estúdio.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dionesiaguarino.com.br/agendamento.html">
+<meta property="og:image" content="https://dionesiaguarino.com.br/assets/equipe/dg1.jpeg">
+<link rel="icon" href="assets/vinho.webp"><style>@media (prefers-reduced-motion:no-preference){@view-transition {navigation:auto}}</style>
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="reserva.css"><body class="booking">
 <header><a class="logo" href="./">DIONÉSIA GUARINO</a><a href="minha-agenda.html">Consultar pedido</a></header><main><a href="./">Voltar ao site</a><br><small>ATENDIMENTO COM HORA MARCADA</small>
 <h1>Solicite seu horário</h1>
-<p>Horários de Brasília · Confirmação pelo estúdio · Pedido pendente por até 2 horas</p>
-<div id="msg" role="status">Carregando serviços…</div>
+<p>Horários de Brasília · Seu pedido aguarda aprovação do estúdio.</p>
+<div id="msg" role="status">Carregando serviços…</div><button id="retry" hidden type="button">Tentar novamente</button>
 <article hidden tabindex="-1" id="receipt">
 <small>DG NAILS · PENDENTE</small>
 <h2>Recebemos sua solicitação! Seu horário ainda está aguardando confirmação.</h2>
@@ -16,29 +19,28 @@
 <p role="status" id="copied"></p><a id="follow" rel="noreferrer">Abrir Minha Agenda</a>
 </article>
 <form hidden novalidate>
-<small id="step"></small><progress max="5" aria-label="Progresso"></progress>
+<small id="step" aria-live="polite"></small><span id="resumo"></span><progress max="6" aria-label="Progresso"></progress>
 <section><h2>Escolha seu serviço</h2>
-<label>Serviço<select id="service"></select></label>
-<div class="row"><img id="pic" alt=""><p id="info"></p></div>
-<label>Profissional<select id="prof"></select></label><p id="empty"></p></section>
+<div id="service" class="escolhas" role="radiogroup" aria-label="Serviço"></div></section>
+<section><h2>Quem vai te atender?</h2><div id="prof" class="escolhas" role="radiogroup" aria-label="Profissional"></div><p id="empty" role="status"></p></section>
 <section><h2>Escolha o dia</h2><div class="spread"><button type="button" id="prev" aria-label="Mês anterior">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Próximo mês">›</button></div>
 <div id="days"></div><p id="hint" aria-live="polite"></p></section>
 <section><h2 id="date"></h2><div id="times" class="row" aria-live="polite"></div></section>
 <section><h2>Como podemos falar com você?</h2>
 <div class="row"><button class="light" type="button" hidden id="unlock">Usar dados salvos</button><button class="light" type="button" hidden id="forget">Esquecer neste aparelho</button></div><p id="saved" role="status"></p>
-<label>Nome<input id="client" autocomplete="name" required minlength="2" maxlength="100"></label>
-<label>WhatsApp com DDD<input id="phone" type="tel" required autocomplete="tel" maxlength="22"></label>
+<label>Nome<input aria-describedby="erro" id="client" autocomplete="name" required minlength="2" maxlength="100"></label>
+<label>WhatsApp com DDD<input aria-describedby="erro" id="phone" placeholder="(61) 99999-9999" type="tel" required autocomplete="tel" maxlength="22"></label>
 <button hidden type="button" class="light" id="saveContact">Guardar neste aparelho com chave de acesso</button>
 <label><input id="notify" type="checkbox"> Quero receber atualizações do pedido, confirmação, cancelamento e lembretes automáticos pelo WhatsApp quando disponíveis. Posso retirar a autorização com o estúdio.</label></section>
-<section><h2>Revise sua solicitação</h2><p id="review"></p><p>Ao enviar, você concorda com os <a href="termos.html" target="_blank">termos</a> e a <a href="politica.html" target="_blank">política de agendamento</a>. Consulte a <a href="privacidade.html" target="_blank">privacidade</a>.</p></section>
-<div class="spread"><button class="light" type="button" id="back">Voltar</button><button id="go">Continuar</button></div></form></main>
-<script type="module" src="booking.js"></script>
+<section><h2>Revise sua solicitação</h2><dl id="review"></dl><p>Usamos seus dados para organizar o atendimento e entrar em contato. O envio não confirma a reserva.</p><p>Ao enviar, você concorda com os <a href="termos.html" target="_blank" rel="noopener noreferrer">termos</a> e a <a href="politica.html" target="_blank" rel="noopener noreferrer">política de agendamento</a>. Consulte a <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</p></section>
+<p id="erro" role="alert"></p><div class="spread passos"><button class="light" type="button" id="back">Voltar</button><button id="go">Continuar</button></div></form></main>
+<script type="module" src="booking.js?v=6"></script>
 <footer><div class="wrap">
   <div class="rod">
     <h2>DIONÉSIA GUARINO</h2>
     <div class="redes"><a href="https://www.instagram.com/dionesiaguarino/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a><a href="https://wa.me/5561993895357" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp.svg" alt=""></a></div>
   </div>
-  <div class="legal"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
+  <div class="legal"><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><a href="./#preferencias">Configurações de cookies</a><a href="./#local">Endereço e contato</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
 
 </div></footer>
 <a class="fab" href="https://wa.me/5561993895357?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><img src="assets/whatsapp.svg" alt=""></a>

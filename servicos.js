@@ -1,4 +1,5 @@
-import {esc, photo} from './api.js'
+import {fotos} from './fotos.js'
+import {esc} from './api.js'
 
 const secao = document.querySelector('#servicos')
 const grade = secao.querySelector('#grade')
@@ -7,32 +8,6 @@ const nav = secao.querySelector('#navegar')
 const aviso = secao.querySelector('#aviso')
 const anterior = nav.firstElementChild
 const proximo = nav.lastElementChild
-
-// Arquivos locais para cadastros sem imagem ou com as fotos antigas.
-const locais = new Map([
-  ['Limpeza de pele', ['limpeza de pele.jpeg']],
-  ['Manicure simples', ['mao simples.jpeg']],
-  ['Pedicure simples', ['pé simples.jpeg']],
-  ['Pé e mão simples', ['pé simples.jpeg', 'mao simples.jpeg']],
-  ['Manutenção de fibra de vidro simples', ['Manutenção de fibra simples.jpeg']],
-  ['Manutenção de fibra de vidro com esmaltação em gel', ['Manutenção de fibra de vidro com esmaltação em gel.jpeg']],
-  ['Manutenção de gel', ['manutençao de gel.jpeg']],
-  ['Manutenção de gel com esmaltação em gel', ['Manutenção de gel  com esmaltação em gel.jpeg']],
-  ['Sobrancelha', ['sobrancelha.jpeg']]
-])
-
-function fotos(s) {
-  const arquivo = s.foto?.trim()
-  const local = locais.get(s.nome?.trim()) || []
-  const antiga = (s.nome === 'Limpeza de pele' && arquivo === 'dg8.png') ||
-    (s.nome === 'Manicure simples' && arquivo === 'manicure-tradicional.jpg')
-  if (arquivo && !antiga) {
-    const url = photo(arquivo)
-    if (url !== 'logo.png') return [url]
-    if (/^[\p{L}\d _-]+\.(png|jpe?g|webp)$/iu.test(arquivo)) return [encodeURIComponent(arquivo)]
-  }
-  return local.map(encodeURIComponent)
-}
 
 function categoria(s) {
   return s.categoria?.trim() || (/pele|sobrancelha/i.test(s.nome) ? 'Estética'

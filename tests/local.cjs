@@ -249,7 +249,8 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
     r.fulfill({
       contentType: "text/javascript",
       body: fs
-        .readFileSync("../admdg/api.js", "utf8")
+        .readFileSync(r.request().url().startsWith("http://localhost:8091/") ? "api.js" : "../admdg/api.js", "utf8")
+        .replace(/export async function watchAgenda[^]*/, "export async function watchAgenda() {}")
         .replace(
           /export async function loginClient[^]*?export const rpc/,
           'export const loginClient=async()=>({auth:{getSession:async()=>({data:{session:true}}),onAuthStateChange(){}}}); export const api=(path,data,method=data?"POST":"GET")=>window.localDb(path,data,method); export const rpc',
@@ -259,14 +260,15 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   const base = "http://localhost:8091/";
   await a.goto(base + "agendamento.html?s=" + s);
   await a.waitForSelector("#service");
-  assert.match(await a.innerText("#info"), /120 min/);
+  assert.match(await a.innerText("#service .opcao:has(:checked)"), /120 min/);
   const click = async (name) =>
     a.getByRole("button", { name, exact: true }).first().click();
   assert(!/R\$/.test(await a.innerText("body")));
   await click("Continuar");
+  await click("Continuar");
   await a.waitForSelector("#days button");
   if (
-    (await a.innerText("#month")) !==
+    (await a.innerText("#month")).toLowerCase() !==
     new Date(d + "T12:00Z").toLocaleDateString("pt-BR", {
       month: "long",
       year: "numeric",
@@ -302,7 +304,7 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
     await a.fill("#phone", "");
     await a.click("#unlock");
     await a.waitForFunction(
-      () => document.getElementById("phone").value === "61900000003",
+      () => document.getElementById("phone").value.replace(/\D/g, "") === "61900000003",
     );
     assert.equal(await a.inputValue("#client"), "Cliente local");
     await a.click("#forget");
@@ -327,6 +329,12 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   assert.equal(wa.pathname, "/5561993895357");
   assert(wa.searchParams.get("text").includes("Cliente local"));
   await shot("minha-agenda");
+  if (process.env.DG_PUBLIC_ONLY) {
+    console.log("Pedido e consulta OK");
+    await b.close();
+    await c.end();
+    return;
+  }
   const adm = "http://127.0.0.1:8092/";
   const startDashboard = Date.now();
   await a.goto(adm);
@@ -389,9 +397,10 @@ create function auth.jwt() returns jsonb language sql as $$select '{"app_metadat
   await a.goto(base + "agendamento.html?s=" + s);
   await a.waitForSelector("#service");
   await click("Continuar");
+  await click("Continuar");
   await a.waitForSelector("#days button");
   if (
-    (await a.innerText("#month")) !==
+    (await a.innerText("#month")).toLowerCase() !==
     new Date(d + "T12:00Z").toLocaleDateString("pt-BR", {
       month: "long",
       year: "numeric",

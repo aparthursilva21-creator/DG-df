@@ -1,6 +1,6 @@
 # DG Nails • Roteiro de lançamento
 
-Site atual em https://aparthursilva21-creator.github.io/DG-df/ e painel em https://aparthursilva21-creator.github.io/admdg/. Os dois usam o projeto fcmjwzlbeqlsxvravwxu. O código do site público usa a chave publicável. Segredos ficam no backend.
+Site atual em https://dionesiaguarino.com.br/ e painel em https://aparthursilva21-creator.github.io/admdg/. Os dois usam o projeto fcmjwzlbeqlsxvravwxu. O código do site público usa a chave publicável. Segredos ficam no backend.
 
 ## Antes de divulgar a agenda
 
@@ -24,17 +24,23 @@ Seguir [Operação e ativação](OPERACAO.md) para nomes de modelos, parâmetros
 
 - Em https://business.google.com/ procurar o estabelecimento existente antes de criar um perfil. Solicitar acesso ou reivindicar, concluir a verificação proposta pelo Google e manter o nome usado no local. Conferir QN 412 Conjunto C, Lote 1/2, Loja 6, Samambaia Norte, Brasília, DF, CEP 72320-540 e (61) 99389-5357.
 - Usar categorias que descrevam a atividade real. Incluir fotos autorizadas da fachada e do trabalho, serviços ativos e a página de agendamento. Informar atendimento com hora marcada e somente horários reais. Conferir os links do Maps e de avaliação no celular.
-- Em https://search.google.com/search-console/ adicionar uma propriedade de prefixo de URL com https://aparthursilva21-creator.github.io/DG-df/ e verificar por metatag HTML fornecida pelo Google ou arquivo oficial na raiz do projeto. Não criar uma propriedade de domínio para github.io.
-- Enviar https://aparthursilva21-creator.github.io/DG-df/sitemap.xml e inspecionar a home e agendamento.html. Conferir a marcação em https://search.google.com/test/rich-results e acompanhar páginas indexadas, consultas e cliques. A posição não é garantida.
-- O Google procura robots.txt na raiz do host. O arquivo em /DG-df/ é preparatório para o domínio próprio. A página de consulta usa noindex e está fora do sitemap. A proteção dos registros depende do banco, nunca de robots.txt.
+- Conferir o nome de fachada com a proprietária antes de usar “DG Nails · Dionésia Guarino”. Site https://dionesiaguarino.com.br/ e solicitações https://dionesiaguarino.com.br/agendamento.html. Não publicar horários fixos sem confirmação. Revisar os procedimentos no catálogo, inclusive manicure, pedicure, fibra de vidro e gel. Uma especialidade da equipe por si só não indica que há horários abertos.
 
-## Domínio próprio sem interromper o Pages
+### Search Console
 
-Nenhum domínio foi adquirido. Priorizar dionesiaguarino.com.br e comparar dgnails.com.br e dionesianails.com.br. Consultar disponibilidade em https://registro.br/ no momento da compra. A proprietária deve registrar em conta própria, revisar titular, custo, renovação e ativar autenticação em dois fatores.
+1. Entre em [Search Console](https://search.google.com/search-console/) com a conta que administrará a propriedade. Escolha “Domínio” e digite `dionesiaguarino.com.br` sem protocolo ou caminho. A propriedade cobre os subdomínios e protocolos.
+2. Copie o valor TXT completo fornecido pelo Google para a raiz da zona DNS no Registro.br ou no provedor autoritativo atual. Adicione um novo registro sem substituir outros TXT. Mantenha o registro após verificar. Esse método não exige arquivo HTML. Volte à ferramenta e clique em “Verificar” após a propagação.
+3. Envie https://dionesiaguarino.com.br/sitemap.xml em Sitemaps. Inspecione a raiz, /agendamento.html, /privacidade.html e /cookies.html no domínio oficial. Teste a URL publicada, confira a canônica e o conteúdo renderizado e solicite indexação da home e do agendamento. Serviços e equipe são seções da home. Não envie links privados.
+4. Confira [resultados avançados](https://search.google.com/test/rich-results), HTTPS, páginas indexadas, acessibilidade mobile e métricas reais quando houver tráfego. Dados estruturados não garantem exibição. O cadastro e a verificação dependem da conta do titular.
 
-1. Antes de mudar DNS, registrar os endereços e valores atuais. Preservar registros de e-mail e demais serviços. Verificar o domínio na conta do GitHub em Settings → Pages usando exatamente o TXT fornecido. Não usar curingas.
-2. Manter main e publicação da raiz do DG-df. Depois da compra e autorização, cadastrar o domínio personalizado em Settings → Pages do **repositório DG-df**, sem alterar o painel nem configurar um domínio global da conta. Conferir e preservar o arquivo CNAME criado pelo Pages nas próximas publicações.
-3. No Registro.br, configurar o domínio raiz com os registros A do GitHub Pages conferidos na [documentação oficial](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Os quatro endereços usuais são 185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153. Conferir eventuais AAAA. Para www, usar CNAME para aparthursilva21-creator.github.io sem protocolo ou pasta.
-4. Aguardar a propagação e a emissão do certificado no Pages. Ativar Enforce HTTPS assim que disponível. Testar raiz, www e caminhos antigos de agendamento e Minha Agenda, inclusive redirecionamento com fragmento usando chave inválida. Não divulgar o endereço até confirmar HTTPS e redirecionamentos. O Pages pode levar tempo para propagar. Manter o repositório e os caminhos antigos, sem apagar o site durante a mudança.
-5. Atualizar URLs absolutas da home, Open Graph, JSON-LD, canonical, sitemap, robots, botão Site e geração de links no ADM, modelos aprovados de mensagem e perfil da empresa. Registrar o domínio no Search Console e enviar o novo sitemap. Não remover retornos OAuth anteriores. O preenchimento protegido do navegador pode exigir novo cadastro no domínio novo.
-6. Se houver falha, retornar à configuração anterior de Pages e URLs absolutas. Remover ou corrigir os registros que apontariam para um destino sem proprietário. Não deixar registros DNS abandonados.
+## Domínio e publicação
+
+A raiz da main continua sendo publicada no Pages. O domínio principal responde por Vercel e não há CNAME versionado no DG-df. Não aponte o domínio simultaneamente para os dois serviços. Antes de alterar a hospedagem, confirme na Vercel a integração com o repositório e a branch de produção. Compare a versão servida pelo domínio com a main após publicar. Preserve URLs antigas de Minha Agenda e os retornos OAuth do ADM. Dados locais do navegador são separados por origem.
+
+Na auditoria, a raiz redirecionou HTTP para HTTPS. A consulta DNS de www retornou NXDOMAIN. No projeto responsável pela raiz na Vercel, adicionar www.dionesiaguarino.com.br como domínio de redirecionamento permanente para dionesiaguarino.com.br. Copiar o destino CNAME indicado pelo painel para o host www no DNS autoritativo. Não alterar os registros da raiz ou de e-mail. Aguardar a emissão do certificado e verificar a preservação do caminho, da consulta e do fragmento com uma chave inválida. [Orientação da Vercel](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
+
+## Privacidade e operação
+
+Confirmar com o negócio a identificação do controlador, eventual canal do encarregado, bases legais, prazos por categoria (inclusive backups), regras de exclusão e transferências internacionais. Rever contratos com GitHub, Vercel, Supabase, Meta e Google, permissões de imagem e avisos de comunicação. O prazo do link privado não define a guarda dos registros. A configuração da agenda e os envios da Meta são atos independentes desta entrega.
+
+Para testar sem tocar em clientes, execute o servidor HTTP local na porta 8091 e use `DG_PUBLIC_ONLY=1 python tests/site.py`, `python tests/responsivo.py` e `DG_PUBLIC_ONLY=1 DG_PASSKEY=1 sh tests/local.sh`. O último usa PostgreSQL descartável, extensões, Node com pg e playwright-core e Chromium. Os testes Python requerem Playwright e Chromium. A opção pública dispensa o repositório administrativo.

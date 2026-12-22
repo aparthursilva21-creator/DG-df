@@ -1,0 +1,287 @@
+.booking {
+  --wine: #630d21;
+  --line: #e7d5ca;
+  background: linear-gradient(#f5e4d8, #fff7ef 580px);
+  color: #41252a;
+}
+.booking header {
+  border-color: #d8bdb0;
+}
+.booking main {
+  max-width: 850px;
+  margin: 2vh auto 5vh;
+  padding-bottom: 20px;
+}
+.booking h1 {
+  margin-bottom: 12px;
+}
+.booking main > small,
+#step {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.booking main > p {
+  max-width: 60ch;
+  color: #664449;
+}
+.booking form,
+.booking #receipt {
+  box-shadow: 0 24px 64px -40px #60203066;
+  scroll-margin-top: 12px;
+  padding-bottom: 0;
+}
+.booking #receipt {
+  padding-bottom: 30px;
+}
+.booking section {
+  padding: 8px 0;
+}
+.booking section h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-top: 12px;
+}
+.booking progress {
+  accent-color: var(--wine);
+  height: 5px;
+  display: block;
+  margin-top: 16px;
+}
+#resumo {
+  display: block;
+  color: #633b38;
+  font-size: 15px;
+}
+#resumo:not(:empty) {
+  margin-top: 8px;
+}
+.escolhas {
+  display: grid;
+  gap: 12px;
+}
+.booking .opcao {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 9px;
+  cursor: pointer;
+  gap: 14px;
+  margin: 0;
+  background: #fffaf5;
+}
+.opcao:has(:checked) {
+  border-color: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--wine);
+  background: #f9eae2;
+}
+.opcao input {
+  order: 3;
+  flex: none;
+  accent-color: var(--wine);
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  margin: 0 3px 0 auto;
+}
+.opcao .imagem {
+  display: flex;
+  flex: none;
+  width: clamp(86px, 13vw, 124px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eed6c6;
+}
+.opcao .imagem:empty::before {
+  content: "DG";
+  margin: auto;
+  font:
+    26px Fraunces,
+    serif;
+  color: var(--wine);
+}
+.opcao img {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  border-radius: 0;
+}
+.opcao .texto {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font:
+    400 15px/1.4 "Inter Tight",
+    sans-serif;
+}
+.opcao strong {
+  font:
+    500 21px/1.15 Fraunces,
+    serif;
+  color: var(--wine);
+}
+.opcao small {
+  font-weight: 600;
+  color: #734237;
+}
+#prof .imagem {
+  border-radius: 50%;
+}
+#days,
+.booking section:has(#days) > .spread,
+#hint {
+  max-width: 500px;
+  margin-inline: auto;
+}
+#days button {
+  border: 1px solid transparent;
+  background: #f5e1d6;
+  color: #541526;
+  font-weight: 600;
+}
+#days button:disabled {
+  opacity: 1;
+  color: #807572;
+  background: #f7f4ef;
+  font-weight: 400;
+}
+#days button:enabled:hover {
+  border-color: var(--wine);
+}
+#days small {
+  font-size: 13px;
+}
+#month {
+  text-transform: capitalize;
+}
+#times:has(button) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px;
+}
+#times:has(button) button {
+  background: #faeee6;
+  color: var(--wine);
+  border-color: #dbbbae;
+}
+#times button:is(:hover, [aria-pressed="true"]) {
+  background: var(--wine);
+  color: white;
+}
+#review {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #faf0e8;
+}
+#review dt {
+  color: #705052;
+}
+#review dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+}
+.passos {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0;
+  background: #fffdf9;
+  border-top: 1px solid var(--line);
+  z-index: 2;
+}
+.passos button {
+  min-height: 48px;
+}
+#go {
+  margin-left: auto;
+  padding-inline: 26px;
+}
+#msg:not(:empty),
+#erro:not(:empty) {
+  padding: 14px;
+  color: var(--wine);
+  background: #f4dfd0;
+  border-radius: 12px;
+}
+.booking :focus-visible,
+.opcao:has(input:focus-visible) {
+  outline: 3px solid #8b4937;
+  outline-offset: 3px;
+}
+.booking h2:focus {
+  outline: none;
+}
+.booking input,
+.opcao {
+  scroll-margin-block: 90px;
+}
+@media (max-width: 560px) {
+  .booking main {
+    margin-top: 0;
+  }
+  .booking header .logo {
+    font-size: 17px;
+  }
+  .booking header {
+    gap: 6px;
+    padding: 16px 0;
+  }
+  .booking form {
+    padding: 16px 12px 0;
+  }
+  .booking .opcao {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 10px;
+  }
+  .opcao .imagem {
+    width: 76px;
+  }
+  .opcao strong {
+    font-size: 18px;
+  }
+  .opcao .texto {
+    display: contents;
+  }
+  .opcao .texto span,
+  .opcao small {
+    grid-column: 1/-1;
+  }
+  .opcao input {
+    grid-area: 1/3;
+  }
+  #go {
+    padding-inline: 14px;
+  }
+  #review {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  #review dd {
+    margin-bottom: 9px;
+  }
+  #days button {
+    min-height: 38px;
+  }
+  #prev,
+  #next {
+    padding: 0;
+    width: 40px;
+  }
+}
+.booking form:has(section:last-of-type:not([hidden])) .passos {
+  position: static;
+}
+.booking input[aria-invalid="true"] {
+  border-color: var(--wine);
+}
+#days button:enabled {
+  border-color: #985847;
+}

@@ -40,7 +40,7 @@ with sync_playwright() as p:
   a.wait_for_selector('#service')
   assert a.url.endswith('/agendamento.html')
   assert not a.locator('#chave').count()
-  assert a.inner_text('#step')=='Etapa 1 de 5'
+  assert a.text_content('#step')=='Etapa 1 de 6'
   a.goto(url,wait_until='domcontentloaded')
   a.wait_for_selector('.procedimento',state='attached')
   a.locator("#grade").press("ArrowRight")
@@ -50,15 +50,17 @@ with sync_playwright() as p:
   check()
   a.locator('.procedimento a').first.click()
   a.wait_for_selector('#service')
-  assert a.locator('#service').input_value() in a.url
+  assert a.locator('#service input:checked').input_value() in a.url
   check()
   assert 'R$' not in a.inner_text('body')
-  if a.is_disabled('#go'):assert 'ainda não possui' in a.inner_text('#empty')
   a.screenshot(path='/tmp/book'+str(w)+'.png')
-  for page in ['termos','politica','privacidade']:
+  for page in ['termos','politica','privacidade','cookies']:
    a.goto(url+page+'.html',wait_until='domcontentloaded')
    assert a.locator('article h1').count()==1
    check()
+  if os.getenv('DG_PUBLIC_ONLY'):
+   a.close()
+   continue
   a.goto(os.getenv('ADM_URL','http://127.0.0.1:8092/'))
   a.wait_for_selector('#login')
   check()

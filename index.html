@@ -10,11 +10,11 @@
     />
     <link
       rel="canonical"
-      href="https://aparthursilva21-creator.github.io/DG-df/"
+      href="https://dionesiaguarino.com.br/"
     />
     <meta
       property="og:url"
-      content="https://aparthursilva21-creator.github.io/DG-df/"
+      content="https://dionesiaguarino.com.br/"
     />
     <meta property="og:site_name" content="DG Nails" />
     <meta property="og:type" content="website" />
@@ -31,27 +31,27 @@
     />
     <meta
       property="og:image"
-      content="https://aparthursilva21-creator.github.io/DG-df/assets/equipe/dg1.jpeg"
+      content="https://dionesiaguarino.com.br/assets/equipe/dg1.jpeg"
     />
     <link rel="icon" href="assets/vinho.webp" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "NailSalon",
-        "@id": "https://aparthursilva21-creator.github.io/DG-df/#estudio",
-        "url": "https://aparthursilva21-creator.github.io/DG-df/",
+        "@id": "https://dionesiaguarino.com.br/#estudio",
+        "url": "https://dionesiaguarino.com.br/",
         "areaServed": "Samambaia Norte, Brasília, DF",
         "sameAs": ["https://www.instagram.com/dionesiaguarino/"],
         "hasMap": "https://maps.app.goo.gl/WQwXLmVLuirL997w9",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Serviços do estúdio",
-          "url": "https://aparthursilva21-creator.github.io/DG-df/#servicos"
+          "url": "https://dionesiaguarino.com.br/#servicos"
         },
 
         "name": "DG Nails · Dionésia Guarino",
         "telephone": "+5561993895357",
-        "image": "https://aparthursilva21-creator.github.io/DG-df/assets/equipe/dg1.jpeg",
+        "image": "https://dionesiaguarino.com.br/assets/equipe/dg1.jpeg",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "QN 412 Conjunto C, Lote 1/2, Loja 6",
@@ -205,7 +205,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 </style>
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="inicio.css?v=ensaio1">
-<link rel="stylesheet" href="editorial.css?v=servicos1">
+<link rel="stylesheet" href="editorial.css?v=equipe2">
 </head>
 <body id="inicio">
 <header id="topo">
@@ -278,7 +278,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 <section id="servicos" class="cardapio"><div class="wrap">
   <div class="cabeca">
     <div><span class="rot" data-e>Serviços</span><h2 data-t>Escolha seu *cuidado.*</h2></div>
-    <p data-e>Escolha o serviço, o dia e quem vai te atender. Seu pedido passa pela aprovação do estúdio.</p>
+    <p data-e>Manicure, pedicure, fibra de vidro e esmaltação em gel em Samambaia Norte, Brasília. Escolha seu procedimento e solicite um horário.</p>
   </div>
   <div class="filtros">
     <div id="categorias" role="group" aria-label="Categorias"></div>
@@ -328,10 +328,23 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
       <div data-e><h3>Contato</h3><p>(61) 99389-5357</p></div>
       <a class="btn escuro" href="https://maps.app.goo.gl/WQwXLmVLuirL997w9" target="_blank" rel="noopener" style="justify-content:center">Abrir no Google Maps</a>
     </div>
-    <div class="mapa"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=QN+412+Conjunto+C+Lote+1%2F2+Loja+6+Samambaia+DF+72320-540&z=17&output=embed"></iframe></div>
+    <div class="mapa"><div id="permissao-mapa" role="region" aria-label="Cookies do mapa">
+      <p>Ao carregar o mapa, o Google recebe dados como seu IP e pode usar cookies.</p>
+      <a href="cookies.html">Política de Cookies</a>
+      <button type="button" id="permitir">Aceitar todos</button>
+      <button type="button" id="recusar">Rejeitar não necessários</button>
+      <button type="button" id="gerenciar">Gerenciar preferências</button>
+    </div><iframe hidden title="Mapa" loading="lazy" referrerpolicy="no-referrer" data-src="https://maps.google.com/maps?q=QN+412+Conjunto+C+Lote+1%2F2+Loja+6+Samambaia+DF+72320-540&z=17&output=embed"></iframe></div>
   </div>
 </div></section>
 </main>
+<dialog id="preferencias" aria-labelledby="titulo-mapa">
+  <h2 id="titulo-mapa">Preferências de cookies</h2>
+  <p>O agendamento funciona sem o mapa. Guardamos sua escolha neste navegador.</p>
+  <label><input type="checkbox" id="aceite"> Permitir Google Maps e seus cookies</label>
+  <form method="dialog"><button value="cancelar">Cancelar</button><button value="salvar">Salvar escolha</button></form>
+</dialog>
+<script type="module" src="mapa.js"></script>
 
 <footer><div class="wrap">
   <div class="rod">
@@ -342,14 +355,15 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
     <h2>Unha feita,<br>horário marcado.</h2>
     <div class="redes"><a href="https://www.instagram.com/dionesiaguarino/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a><a href="https://wa.me/5561993895357" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp.svg" alt=""></a></div>
   </div>
-  <div class="legal"><a href="#equipe">Equipe</a><a href="minha-agenda.html">Consultar pedido</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
+  <div class="legal"><a href="#equipe">Equipe</a><a href="minha-agenda.html">Consultar pedido</a><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><a href="#preferencias">Configurações de cookies</a><a href="#local">Endereço e contato</a><a href="termos.html">Termos de Uso</a><a href="politica.html">Política de Agendamento e Cancelamento</a></div><div class="mini"><span>© 2026 Dionésia Guarino · Samambaia Norte, DF</span><a href="#">Voltar ao topo</a></div>
 
 </div></footer>
 <a class="fab" href="https://wa.me/5561993895357?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><img src="assets/whatsapp.svg" alt=""></a>
 
 <script type="module">
-import {mostrar, falha} from './servicos.js'
-import {rpc,esc,photo} from './api.js'
+import {mostrar, falha} from './servicos.js?v=2'
+import {perfil} from './fotos.js'
+import {rpc,esc} from './api.js'
 const AVALIACOES = [
   { t:"Faço minhas unhas com ela há anos e não troco por ninguém. Além de ser uma excelente profissional, extremamente caprichosa, cuidadosa e pontual, o atendimento sempre foi impecável.", a:"Bianca Lelis" },
   { t:"A Dionésia entrega qualidade combinada a um tempo de serviço que eu nunca vi igual. Não passo uma semana sem a unha feita e já não abro mão desse cuidado! Recomendo de olhos fechados!", a:"Thaís Carvalho" },
@@ -368,15 +382,25 @@ const CORES = [
 
 /* ===== funcionamento (não precisa mexer) ===== */
 const $ = s => document.querySelector(s);
-function portrait(file){
- return ["dg1.jpeg","ingridy.png","marcia.png"].includes(file) ? "assets/equipe/"+file : photo(file)
-}
 async function atualizar(){
 const c=await rpc('catalogo')
-const EQUIPE=c.profissionais.map(p=>({id:p.id,n:esc(p.nome),f:esc(p.especialidade),img:portrait(p.foto)}))
+const EQUIPE=c.profissionais.map(p=>({id:p.id,n:esc(p.nome),f:esc(p.especialidade),...perfil(p)}))
 mostrar(c,EQUIPE)
+const schema = $("#procedimentos-schema") || document.createElement("script")
+schema.type = "application/ld+json"
+schema.id = "procedimentos-schema"
+schema.textContent = JSON.stringify({
+  "@context":"https://schema.org",
+  "@graph":c.servicos.filter(s=>s.nome).map(s=>({
+    "@type":"Service",name:s.nome,description:s.descricao || undefined,
+    provider:{"@id":"https://dionesiaguarino.com.br/#estudio"},
+    url:"https://dionesiaguarino.com.br/#servicos"
+  }))
+})
+if (!schema.isConnected) document.head.append(schema)
 $("#eq").innerHTML = EQUIPE.map(p =>
-  `<div class="pessoa" data-e><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" style="${p.top ? "" : "object-position:center"}"></div><h3>${p.n}</h3><p>${p.f}</p></div>`).join("");
+  `<div class="pessoa" data-e><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" width="540" height="600" style="object-position:center"></div><h3>${p.n}</h3><p>${p.f}</p>
+  ${p.instagram ? `<a class="perfil" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/${p.instagram}/"><img src="assets/instagram.svg" width="16" height="16" alt="Instagram"> @${p.instagram}</a>` : ''}</div>`).join("");
 
 document.querySelectorAll(".pessoa").forEach(el=>io.observe(el));
 }

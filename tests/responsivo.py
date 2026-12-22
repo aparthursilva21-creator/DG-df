@@ -16,7 +16,7 @@ with sync_playwright() as api:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda msg: print('Console',msg.text[:95]) if msg.type=='error' else None)
     page.on('response',lambda r:print('HTTP',r.status,r.url.split('?')[0][:90]) if r.status>=400 else None)
-    for route in ['', 'agendamento.html','minha-agenda.html','privacidade.html','politica.html','termos.html']:
+    for route in ['', 'agendamento.html','minha-agenda.html','privacidade.html','politica.html','termos.html','cookies.html']:
         page.goto(url+route,wait_until='domcontentloaded')
         if not route:
             page.wait_for_selector('.procedimento',state='attached')
