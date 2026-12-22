@@ -222,7 +222,6 @@ footer{padding-bottom:68px}
  .cardapio .wrap{padding-inline:12px}
  .abas button{padding-inline:12px}
  .sv:not([hidden]){gap:10px}
- #avaliacoes small{display:block;margin-top:12px}
  .mini,.legal{flex-direction:column;align-items:start}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -376,9 +375,10 @@ footer .legal a {min-height:40px}
   @media(hover:hover){#servicos .procedimento:hover img{transform:scale(1.035)}}
 }
 
-#equipe .perfil{margin-top:auto;display:inline-flex;gap:7px;align-items:center;min-height:44px;color:var(--vinho);font:500 15px DM,sans-serif}
+#equipe .perfil{margin-top:auto}
+#equipe .perfil,#avaliacoes .avaliar{display:inline-flex;gap:7px;align-items:center;min-height:44px;color:var(--vinho);font:500 15px DM,sans-serif}
 #equipe .perfil img{width:16px;height:16px;filter:brightness(0) saturate(100%) invert(12%) sepia(49%) saturate(3432%) hue-rotate(316deg) brightness(77%)}
-#equipe .perfil:hover{text-decoration:underline}
+#equipe .perfil:hover,#avaliacoes .avaliar:is(:hover,:focus-visible){text-decoration:underline}
 .mapa iframe[hidden]{display:none}
 #permissao-mapa:not([hidden]){display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:32px;min-height:380px;height:100%;color:var(--apoio)}
 #permissao-mapa button,#preferencias button{
