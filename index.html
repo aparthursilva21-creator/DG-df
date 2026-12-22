@@ -205,7 +205,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 </style>
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="inicio.css?v=ensaio1">
-<link rel="stylesheet" href="editorial.css?v=equipe2">
+<link rel="stylesheet" href="editorial.css?v=equipe3">
 </head>
 <body id="inicio">
 <header id="topo">
@@ -362,7 +362,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 
 <script type="module">
 import {mostrar, falha} from './servicos.js?v=2'
-import {perfil} from './fotos.js'
+import {perfil} from './fotos.js?v=equipe3'
 import {rpc,esc} from './api.js'
 const AVALIACOES = [
   { t:"Faço minhas unhas com ela há anos e não troco por ninguém. Além de ser uma excelente profissional, extremamente caprichosa, cuidadosa e pontual, o atendimento sempre foi impecável.", a:"Bianca Lelis" },
@@ -399,7 +399,7 @@ schema.textContent = JSON.stringify({
 })
 if (!schema.isConnected) document.head.append(schema)
 $("#eq").innerHTML = EQUIPE.map(p =>
-  `<div class="pessoa" data-e><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" width="540" height="600" style="object-position:center"></div><h3>${p.n}</h3><p>${p.f}</p>
+  `<div class="pessoa" data-e><div class="foto"><span><img src="${p.img}" alt="${p.n}" loading="lazy" width="540" height="540"></span></div><h3>${p.n}</h3>${p.f ? `<p>${p.f}</p>` : ""}
   ${p.instagram ? `<a class="perfil" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/${p.instagram}/"><img src="assets/instagram.svg" width="16" height="16" alt="Instagram"> @${p.instagram}</a>` : ''}</div>`).join("");
 
 document.querySelectorAll(".pessoa").forEach(el=>io.observe(el));

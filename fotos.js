@@ -2,6 +2,10 @@ import { photo } from "./api.js";
 
 const perfis = new Map([
   [
+    "10000000-0000-4000-8000-000000000001",
+    ["assets/equipe/dg1.jpeg", "dionesiaguarino", "dg1.jpeg"],
+  ],
+  [
     "10000000-0000-4000-8000-000000000003",
     ["ingrid.jpg", "ciliosingridy.a", "ingridy.png"],
   ],

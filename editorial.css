@@ -215,7 +215,6 @@ section:not(.hero):not(#sobre) h2,footer h2,.pessoa h3,.info h3{color:var(--vinh
 .bl h3,.info h3,.pessoa h3{font-size:28px}
 .bl3{background:var(--painel)}
 .pessoa{background:transparent;padding:0 0 16px}
-.pessoa .foto{overflow:hidden;border-radius:47% 47% 14px 14px}
 footer{padding-bottom:68px}
 .rod .logo{display:flex;align-items:center;gap:0;color:var(--vinho);font-size:clamp(18px,2vw,26px)}
 .rod h2{font-size:32px}
@@ -265,9 +264,21 @@ main h2 .w.ac {font-style:italic}
 .bl p {color:var(--apoio);opacity:1}
 #equipe {background:linear-gradient(var(--fundo),#f2dbcd 70%,#f8e6dc)}
 .eq {max-width:940px;margin:54px auto 0;gap:clamp(24px,4vw,70px);grid-template-columns:repeat(3,1fr)}
-.pessoa:nth-child(2) {margin-top:34px}
-.pessoa .foto {aspect-ratio: .9;box-shadow:0 18px 32px -18px #78382066}
-.pessoa .foto img {min-height:0}
+#equipe .pessoa {display:flex;flex-direction:column;align-items:center}
+#equipe .foto {
+  width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+  border:1px solid #9d63564d;padding:4px;background:var(--cartao);
+  box-shadow:0 10px 24px -16px #63201955;
+}
+#equipe .foto span {display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;min-height:0}
+#equipe .foto img {
+  width:100%;height:100%;min-height:0;border-radius:50%;
+  object-fit:cover;object-position:center;
+}
+#equipe .foto img[src="assets/equipe/dg1.jpeg"] {
+  transform:scale(2.05);transform-origin:63% 0;
+}
+#equipe .pessoa p {padding-bottom:4px}
 #avaliacoes {background:linear-gradient(#f8e6dc,var(--fundo))}
 .rv {border:0;border-radius:0;background:none;padding:16px 24px;border-left:1px solid var(--linha);font-size:16px}
 .rv s {color:#8a4c27}
@@ -288,7 +299,6 @@ footer .legal a {min-height:40px}
 }
 @media(max-width:650px){
   .eq {grid-template-columns:1fr;max-width:280px;gap:32px}
-  .pessoa:nth-child(2) {margin:0}
   .palco .fan {overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 4px 16px}
   .fc {flex:0 0 43%;scroll-snap-align:start}
   .fc:nth-child(even) {translate:none}
@@ -301,7 +311,7 @@ footer .legal a {min-height:40px}
 }
 @media(prefers-reduced-motion:no-preference){
   .fc b,.fc img,.pessoa img {transition:opacity .28s,scale .6s var(--sai)}
-  @media(hover:hover){.fc:hover img,.pessoa:hover img {scale:1.04}}
+  @media(hover:hover){.fc:hover img,.pessoa:hover .foto img {scale:1.04}}
   @supports (animation-timeline:view()){
     .fc,.mapa,.rod {
       animation: editorial-entrada auto cubic-bezier(.22,.72,.28,1) both;
@@ -366,8 +376,8 @@ footer .legal a {min-height:40px}
   @media(hover:hover){#servicos .procedimento:hover img{transform:scale(1.035)}}
 }
 
-#equipe .perfil{display:inline-flex;gap:7px;align-items:center;min-height:44px;color:var(--vinho);font:500 15px DM,sans-serif}
-#equipe .perfil img{width:16px;height:16px;filter:brightness(.45)}
+#equipe .perfil{margin-top:auto;display:inline-flex;gap:7px;align-items:center;min-height:44px;color:var(--vinho);font:500 15px DM,sans-serif}
+#equipe .perfil img{width:16px;height:16px;filter:brightness(0) saturate(100%) invert(12%) sepia(49%) saturate(3432%) hue-rotate(316deg) brightness(77%)}
 #equipe .perfil:hover{text-decoration:underline}
 .mapa iframe[hidden]{display:none}
 #permissao-mapa:not([hidden]){display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:32px;min-height:380px;height:100%;color:var(--apoio)}
