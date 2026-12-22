@@ -13,9 +13,9 @@ with sync_playwright() as p:
    print(w,a.title(),a.evaluate('document.documentElement.scrollWidth'),errors,flush=True)
    assert not errors and a.evaluate('document.documentElement.scrollWidth')<=w
   a.goto(url,wait_until='domcontentloaded')
-  a.wait_for_selector('.sv',state='attached')
+  a.wait_for_selector('.procedimento',state='attached')
   assert a.locator('.pessoa').count()>0
-  assert a.locator('.sv').count()==12
+  assert a.locator('.procedimento').count()==12
   assert 'R$' not in a.inner_text('body')
   a.screenshot(path='/tmp/home'+str(w)+'.png')
   if w==375:
@@ -25,9 +25,7 @@ with sync_playwright() as p:
    assert not a.is_visible('#nav')
   assert 'DIONÉSIA GUARINO' in a.inner_text('.logo')
   assert a.evaluate('''[...document.links].every(link => !link.hash || document.getElementById(link.hash.slice(1)))''')
-  assert a.eval_on_selector('#fan','e=>e.children.length')>0
-  assert a.evaluate('''[...document.querySelectorAll("#fan a")].every(link =>
-    [...document.querySelectorAll(".sv a")].some(item=>item.href===link.href))''')
+  assert a.locator("#grade .tempo").count()==a.locator(".procedimento").count()
   a.emulate_media(reduced_motion="reduce")
   assert a.eval_on_selector('.polish','e=>getComputedStyle(e).animationName')=='none'
   assert a.locator('.solicitar[href="agendamento.html"]').count()==2
@@ -44,13 +42,13 @@ with sync_playwright() as p:
   assert not a.locator('#chave').count()
   assert a.inner_text('#step')=='Etapa 1 de 5'
   a.goto(url,wait_until='domcontentloaded')
-  a.wait_for_selector('.sv',state='attached')
-  a.click('#t1')
-  assert a.locator('#val li').count()==12
-  a.keyboard.press('ArrowLeft')
+  a.wait_for_selector('.procedimento',state='attached')
+  a.locator("#grade").press("ArrowRight")
+  a.wait_for_function("document.querySelector('#grade').scrollLeft>0")
+  a.locator("#grade").press("Home")
   assert a.is_visible('#grade')
   check()
-  a.locator('.sv a').first.click()
+  a.locator('.procedimento a').first.click()
   a.wait_for_selector('#service')
   assert a.locator('#service').input_value() in a.url
   check()

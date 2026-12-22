@@ -322,3 +322,46 @@ footer .legal a {min-height:40px}
   .historia {padding-right:max(0px, 59px - 8vw)}
   #autora {font-size:clamp(54px,16vw,94px)}
 }
+
+/* Vitrine de procedimentos */
+#servicos .filtros,#servicos #navegar:not([hidden]){
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap
+}
+#servicos .filtros{justify-content:space-between;margin-bottom:12px}
+#servicos #categorias{margin:0;padding:0;max-width:100%}
+#servicos button{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#servicos #navegar{margin-left:auto;font:500 14px DM,sans-serif;font-variant-numeric:tabular-nums}
+#servicos #navegar button{
+  width:44px;border-radius:50%;border:1px solid var(--linha);background:var(--cartao);
+  color:var(--vinho);font:22px Georgia,serif
+}
+#servicos #navegar button:disabled{opacity:.45;cursor:default}
+#servicos #navegar button:enabled:hover{background:var(--vinho);color:white}
+#servicos :focus-visible{outline:2px solid var(--vinho);outline-offset:3px}
+#servicos #grade:not([hidden]){
+  --largura:100%;display:grid;grid-auto-flow:column;grid-auto-columns:var(--largura);
+  gap:24px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:none;padding:10px 0 32px;position:relative
+}
+@media(min-width:660px){#servicos #grade:not([hidden]){--largura:calc((100% - 24px)/2)}}
+@media(min-width:1000px){#servicos #grade:not([hidden]){--largura:calc((100% - 48px)/3)}}
+#servicos .procedimento{
+  min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;
+  border-radius:24px;overflow:hidden;background:var(--cartao);box-shadow:0 14px 26px -19px #5c291f55
+}
+#servicos .foto-servico{display:flex;aspect-ratio:1.12;width:100%;overflow:hidden;background:#edd6c7}
+#servicos .foto-servico:empty::before{content:"Foto indisponível";margin:auto;font:italic 24px Georgia,serif;color:var(--apoio)}
+#servicos .foto-servico img{flex:1;width:0;height:100%;object-fit:cover}
+#servicos .detalhes{padding:clamp(18px,2vw,28px);display:flex;flex:1;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+#servicos h3{font:500 clamp(28px,2.3vw,36px)/1.04 var(--serif);color:var(--vinho)}
+#servicos .tempo{display:flex;align-items:center;gap:7px;font:600 14px DM,sans-serif;color:var(--vinho)}
+#servicos .tempo svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#servicos .detalhes p,#servicos small{font:400 15px/1.5 DM,sans-serif;color:var(--apoio)}
+#servicos small{font-size:14px}
+#servicos .detalhes a{margin-top:auto;padding-top:16px;border-top:1px solid var(--linha);min-height:44px;color:var(--vinho);font:600 15px DM,sans-serif}
+#servicos .detalhes a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  #servicos #grade{scroll-behavior:smooth}
+  #servicos .foto-servico img{transition:transform .6s var(--sai)}
+  @media(hover:hover){#servicos .procedimento:hover img{transform:scale(1.035)}}
+}

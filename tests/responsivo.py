@@ -19,7 +19,7 @@ with sync_playwright() as api:
     for route in ['', 'agendamento.html','minha-agenda.html','privacidade.html','politica.html','termos.html']:
         page.goto(url+route,wait_until='domcontentloaded')
         if not route:
-            page.wait_for_selector('.sv',state='attached')
+            page.wait_for_selector('.procedimento',state='attached')
             page.evaluate("document.querySelectorAll('img,iframe').forEach(el=>el.loading='eager')")
             page.wait_for_function('Array.from(document.images).every(i=>i.complete && i.naturalWidth)')
             page.locator('.mapa').scroll_into_view_if_needed()
@@ -34,10 +34,13 @@ with sync_playwright() as api:
                 continue
             fail = page.evaluate('''() => {
               const bad=[];
-              for (const el of document.querySelectorAll(".barra .logo,#nav,.atalho,.hero h1,.hero .btn,.sv,.pessoa,.mapa,.rod,.legal,.bl,.abas,.historia,.mini,.info,.setas")){
+              for (const card of document.querySelectorAll("#grade article")){
+                if(card.scrollWidth>card.clientWidth+1 || card.clientWidth>card.parentElement.clientWidth) bad.push("procedimento");
+              }
+              for (const el of document.querySelectorAll(".barra .logo,#nav,.atalho,.hero h1,.hero .btn,#grade,.pessoa,.mapa,.rod,.legal,.bl,#categorias,#navegar,.historia,.mini,.info,.setas")){
                 const r=el.getBoundingClientRect();
                 if(!r.width) continue;
-                if(r.left<-1 || r.right>innerWidth+1 || el.scrollWidth>el.clientWidth+2 ||
+                if(r.left<-1 || r.right>innerWidth+1 || (el.id!=="grade" && el.scrollWidth>el.clientWidth+2) ||
                    (el.closest(".hero,.barra") && (r.top< -1 || r.bottom>innerHeight+1))) bad.push(el.id||el.className||el.tagName);
               }
               return bad;
@@ -72,9 +75,9 @@ with sync_playwright() as api:
                 assert page.locator('#'+track).evaluate('e=>e.scrollLeft')>0, (w,section)
                 page.locator('#'+section+' .setas button').first.click()
         page.locator('#categorias button').last.click()
-        assert 0<page.locator('.sv:visible').count()<12
+        assert 0<page.locator('.procedimento:visible').count()<12
         page.locator('#categorias button').first.click()
-        assert page.locator('.sv:visible').count()==12
+        assert page.locator('.procedimento:visible').count()==12
         page.evaluate('window.scrollTo(0,0)')
         page.emulate_media(reduced_motion='no-preference')
         page.wait_for_timeout(150)

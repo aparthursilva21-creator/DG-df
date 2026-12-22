@@ -205,7 +205,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 </style>
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="inicio.css?v=ensaio1">
-<link rel="stylesheet" href="editorial.css?v=unhas2">
+<link rel="stylesheet" href="editorial.css?v=servicos1">
 </head>
 <body id="inicio">
 <header id="topo">
@@ -280,12 +280,16 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
     <div><span class="rot" data-e>Serviços</span><h2 data-t>Escolha seu *cuidado.*</h2></div>
     <p data-e>Escolha o serviço, o dia e quem vai te atender. Seu pedido passa pela aprovação do estúdio.</p>
   </div>
-  <div class="palco"><div class="fan" id="fan"></div></div>
-  <div class="abas" role="tablist" aria-label="Cardápio"><button role="tab" id="t0" aria-selected="true" aria-controls="p0">Serviços<span id="n0"></span></button><button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Durações</button></div>
-  <div class="pasta">
-    <div role="tabpanel" id="p0" aria-labelledby="t0"><div id="categorias" role="group" aria-label="Categorias"></div><div class="grade" id="grade"></div></div>
-    <div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ul class="val" id="val"></ul></div>
+  <div class="filtros">
+    <div id="categorias" role="group" aria-label="Categorias"></div>
+    <div id="navegar" hidden>
+      <button aria-label="Serviço anterior" aria-controls="grade">←</button>
+      <span role="status"></span>
+      <button aria-label="Próximo serviço" aria-controls="grade">→</button>
+    </div>
   </div>
+  <p id="aviso" role="status">Carregando serviços…</p>
+  <div id="grade" role="region" aria-roledescription="carrossel" aria-label="Procedimentos" tabindex="0" hidden></div>
 </div></section>
 
 <section id="cartela" class="cartela"><div class="wrap"><span class="rot" data-e>Cartela</span><h2 data-t>Sua cor *está* *aqui.*</h2></div>
@@ -344,6 +348,7 @@ html{overflow-x:clip}.sv,.pessoa{min-width:0;overflow-wrap:anywhere}.sv a:focus-
 <a class="fab" href="https://wa.me/5561993895357?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><img src="assets/whatsapp.svg" alt=""></a>
 
 <script type="module">
+import {mostrar, falha} from './servicos.js'
 import {rpc,esc,photo} from './api.js'
 const AVALIACOES = [
   { t:"Faço minhas unhas com ela há anos e não troco por ninguém. Além de ser uma excelente profissional, extremamente caprichosa, cuidadosa e pontual, o atendimento sempre foi impecável.", a:"Bianca Lelis" },
@@ -369,28 +374,13 @@ function portrait(file){
 async function atualizar(){
 const c=await rpc('catalogo')
 const EQUIPE=c.profissionais.map(p=>({id:p.id,n:esc(p.nome),f:esc(p.especialidade),img:portrait(p.foto)}))
-const SERVICOS=c.servicos.map(s=>({id:s.id,n:esc(s.nome),d:esc(s.descricao),grupo:esc(s.categoria || (/pele|sobrancelha/i.test(s.nome) ? "Estética" : /gel|fibra/i.test(s.nome) ? "Gel e fibra" : /manicure|pedicure|pé e mão/i.test(s.nome) ? "Pés e mãos" : "Outros")),img:s.foto?photo(s.foto):null,p:s.duracao+" min",min:s.duracao,quem:EQUIPE.filter(p=>c.vinculos.some(v=>v.serv===s.id&&v.prof===p.id)).map(p=>p.n).join(', ')}))
-$("#fan").innerHTML = SERVICOS.filter(s=>s.img).slice(0, 5).map((s, i) =>
-  `<a class="fc" href="agendamento.html?s=${s.id}" style="--i:${i}"><img src="${s.img}" alt="${s.n}"><b>${s.n}</b></a>`).join("");
-$("#grade").innerHTML = SERVICOS.map(s =>
-  `<article class="sv" data-e data-grupo="${s.grupo}"><div class="im">${s.img ? `<img src="${s.img}" alt="" loading="lazy">` : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27Q2 23 2 12Q13 12 16 27Q19 12 30 12Q30 23 16 27ZM10 13Q11 8 16 3Q21 8 22 13M16 13V23"/></svg>'}</div><div class="t"><h3>${s.n}</h3><strong>${s.p}</strong><p>${s.d}${s.quem ? ` Com ${s.quem}.` : ""}</p><a href="agendamento.html?s=${s.id}">Agendar horário →</a></div></article>`).join("");
-$("#n0").textContent = SERVICOS.length;
-$("#val").innerHTML = SERVICOS.map(s => `<li><span>${s.n}</span><i></i>${s.p ? `<b>${s.p}</b>` : "<small>Consulte</small>"}</li>`).join("");
+mostrar(c,EQUIPE)
 $("#eq").innerHTML = EQUIPE.map(p =>
   `<div class="pessoa" data-e><div class="foto"><img src="${p.img}" alt="${p.n}" loading="lazy" style="${p.top ? "" : "object-position:center"}"></div><h3>${p.n}</h3><p>${p.f}</p></div>`).join("");
 
-const grupos = ["Todos",...new Set(SERVICOS.map(s=>s.grupo))];
-$("#categorias").innerHTML = SERVICOS.length ? grupos.map((g,i)=>`<button aria-pressed="${i===0}">${g}</button>`).join("") : "";
-document.querySelectorAll(".sv,.pessoa").forEach(el=>io.observe(el));
-if(!SERVICOS.length) $("#grade").textContent="Nenhum serviço disponível."
+document.querySelectorAll(".pessoa").forEach(el=>io.observe(el));
 }
-$("#categorias").onclick = e=>{
-  if(!e.target.matches("button")) return;
-  for(const b of e.currentTarget.children) b.setAttribute("aria-pressed", String(b===e.target));
-  for(const card of $("#grade").children)
-    card.hidden = !!e.target.previousElementSibling && card.dataset.grupo!==e.target.textContent;
-};
-function carregar(){atualizar().catch(()=>$("#grade").textContent="Não foi possível carregar o catálogo. Recarregue a página.")}
+function carregar(){atualizar().catch(falha)}
 carregar()
 window.addEventListener("pageshow",e=>{if(e.persisted) carregar()})
 document.addEventListener("visibilitychange",()=>{if(!document.hidden) carregar()})
@@ -485,13 +475,6 @@ shades.forEach(button => {
 new IntersectionObserver(([entry]) => {
   $(".studio").classList.toggle("pausa", !entry.isIntersecting);
 }).observe(bottle);
-
-/* abas da pasta (setas do teclado também) */
-const abas = [$("#t0"), $("#t1")];
-function aba(i) {
-  abas.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; $("#p" + k).hidden = k !== i; });
-}
-abas.forEach((b, i) => { b.onclick = () => aba(i); b.onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { aba(1 - i); abas[1 - i].focus(); } }; });
 
 /* títulos se escrevendo palavra por palavra */
 document.querySelectorAll("[data-t]").forEach(el => {
